@@ -1,4 +1,5 @@
 import type { ClimaData, MaterialData } from "./interfaces";
+import { getAllMaterialsForDatabase } from "./materialImporter"
 
 
 export const climaDB: Record<string, ClimaData> = {
@@ -318,10 +319,12 @@ export const climaDB: Record<string, ClimaData> = {
   varadero: {
     tempDisenoVerano: 31,
     tempDisenoInvierno: 21,
-    radiacionSolar: 260, 
+    radiacionSolar: 260,
     nombre: 'Varadero'
   },
 }
+
+const ashraeMaterials = getAllMaterialsForDatabase();
 
 export const materialesDB: Record<string, MaterialData> = {
   ladrilloHueco: {
@@ -359,7 +362,8 @@ export const materialesDB: Record<string, MaterialData> = {
     nombre: 'Madera (pane l sándwich)',
     densidad: 500,
     calorEspecifico: 1600
-  }
+  },
+  ...ashraeMaterials
 };
 
 // Factores de ganancia solar (W/m²) - ASHRAE valores típicos

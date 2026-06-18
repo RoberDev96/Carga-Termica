@@ -10,8 +10,11 @@ export interface ClimaData {
 export interface MaterialData {
   nombre: string;
   resistenciaTermica: number;
-  densidad: number;
-  calorEspecifico: number
+  densidad?: number;
+  calorEspecifico?: number;
+  conductividad?: number;
+  espesor_mm?: number;
+  categoria?: string;
 }
 
 // Tipos de actividad según ASHRAE

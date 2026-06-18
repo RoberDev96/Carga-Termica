@@ -1,5 +1,4 @@
-import { materialesDB } from '../../../../core/database'
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormSchema } from "../schemas/form";
 import type { FormData } from "../schemas/form";
@@ -7,6 +6,7 @@ import { useLocationData } from '../hooks/useLocationData';
 import { useEffect, useState } from 'react';
 import { useClimateData } from '../hooks/useClimateData';
 import { ACTIVIDAD_DEFAULT, actividadesDB } from '../../../../core/actividadesPersBD';
+import { MaterialSelector } from './MaterialSelector';
 
 
 interface InputFormProps {
@@ -27,7 +27,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
     enabled: !!selectedCoords,
   });
 
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm<FormData>({
+  const { register, handleSubmit, setValue, trigger, control, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       areaMurosNorte: 40,
@@ -59,7 +59,10 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
     }
   })
 
-  const material = Object.keys(materialesDB)
+  const selectedMaterial = useWatch({
+    control,
+    name: "tipoMaterial",
+  });
 
   const onCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const countryCode = e.target.value;
@@ -95,6 +98,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       setValue("humedadRelativaExterior", climateData.humedadRelativa);
       setValue("presionAtmosferica", climateData.presionAtmosferica);
       setValue("velocidadViento", climateData.velocidadViento);
+
     }
   }, [climateData, setValue]);
 
@@ -293,16 +297,14 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
         <small className="text-xs text-slate-500">ASHRAE recomienda 50-60% para confort</small>
       </div>
 
-      <label className="block text-sm font-semibold text-slate-700" htmlFor='buscar'>Tipo de Material</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="text" list="option" id="buscar" placeholder="Escribe o selecciona un material" {...register("tipoMaterial")} />
-      <datalist className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" id="option" >
-        {material.map((v) => (
-          <option value={v} key={v} >
-            {materialesDB[v].nombre}
-          </option>
-        ))}
-      </datalist>
-      {errors.tipoMaterial && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.tipoMaterial.message}</span>}
+      <div>
+        <MaterialSelector
+          value={selectedMaterial || ""}
+          onChange={(value) => setValue("tipoMaterial", value, { shouldValidate: true })}
+          onBlur={() => trigger("tipoMaterial")}
+          error={errors.tipoMaterial?.message}
+        />
+      </div>
 
       <button className="mt-6 w-full rounded-lg bg-linear-to-r from-sky-600 to-sky-700 py-3 font-bold text-white shadow-md transition-all hover:from-sky-700 hover:to-sky-800 hover:shadow-lg" type='submit'>✅ Calcular</button>
     </form>

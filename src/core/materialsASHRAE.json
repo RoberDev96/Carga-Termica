@@ -1,0 +1,483 @@
+{
+  "version": "1.0",
+  "source": "ASHRAE Handbook - Fundamentals + VDI Heat Atlas",
+  "categories": {
+    "insulation": {
+      "name": "Aislamientos",
+      "materials": {
+        "fibra_mineral": {
+          "nombre": "Fibra mineral",
+          "densidad": 30,
+          "calorEspecifico": 840,
+          "conductividad": 0.036,
+          "resistencia": null,
+          "espesor_mm": 140,
+          "categoria": "insulation"
+        },
+        "lana_mineral_32": {
+          "nombre": "Lana mineral, 32 kg/m³",
+          "densidad": 32,
+          "calorEspecifico": 840,
+          "conductividad": 0.04,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        },
+        "lana_mineral_100": {
+          "nombre": "Lana mineral, 100 kg/m³",
+          "densidad": 100,
+          "calorEspecifico": 840,
+          "conductividad": 0.035,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        },
+        "poliestireno_extruido": {
+          "nombre": "Poliestireno extruido (XPS)",
+          "densidad": 32.5,
+          "calorEspecifico": 1470,
+          "conductividad": 0.026,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        },
+        "poliestireno_expandido": {
+          "nombre": "Poliestireno expandido (EPS)",
+          "densidad": 20,
+          "calorEspecifico": 1470,
+          "conductividad": 0.0355,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        },
+        "vidrio_celular": {
+          "nombre": "Vidrio celular",
+          "densidad": 130,
+          "calorEspecifico": 750,
+          "conductividad": 0.048,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        },
+        "poliuretano_espuma": {
+          "nombre": "Poliuretano (espuma rígida)",
+          "densidad": 40,
+          "calorEspecifico": 1470,
+          "conductividad": 0.026,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "insulation"
+        }
+      }
+    },
+    "masonry": {
+      "name": "Mampostería",
+      "materials": {
+        "ladrillo_2400": {
+          "nombre": "Ladrillo, arcilla cocida, 2400 kg/m³",
+          "densidad": 2400,
+          "calorEspecifico": 800,
+          "conductividad": 1.34,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "masonry"
+        },
+        "ladrillo_1920": {
+          "nombre": "Ladrillo, arcilla cocida, 1920 kg/m³",
+          "densidad": 1920,
+          "calorEspecifico": 800,
+          "conductividad": 0.895,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "masonry"
+        },
+        "ladrillo_1600": {
+          "nombre": "Ladrillo, arcilla cocida, 1600 kg/m³",
+          "densidad": 1600,
+          "calorEspecifico": 800,
+          "conductividad": 0.675,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "masonry"
+        },
+        "bloque_hormigon_1650": {
+          "nombre": "Bloque de hormigón, 1650 kg/m³, 2-3 núcleos",
+          "densidad": 1650,
+          "calorEspecifico": null,
+          "conductividad": null,
+          "resistencia": 0.26,
+          "espesor_mm": 200,
+          "categoria": "masonry"
+        },
+        "bloque_hormigon_1650_perlita": {
+          "nombre": "Bloque de hormigón, 1650 kg/m³, núcleos con perlita",
+          "densidad": 1650,
+          "calorEspecifico": null,
+          "conductividad": null,
+          "resistencia": 0.53,
+          "espesor_mm": 200,
+          "categoria": "masonry"
+        },
+        "bloque_hormigon_1250": {
+          "nombre": "Bloque de hormigón, 1250 kg/m³",
+          "densidad": 1250,
+          "calorEspecifico": 880,
+          "conductividad": null,
+          "resistencia": 0.445,
+          "espesor_mm": 200,
+          "categoria": "masonry"
+        },
+        "bloque_hormigon_1250_perlita": {
+          "nombre": "Bloque de hormigón, 1250 kg/m³, núcleos con perlita",
+          "densidad": 1250,
+          "calorEspecifico": 880,
+          "conductividad": null,
+          "resistencia": 0.985,
+          "espesor_mm": 200,
+          "categoria": "masonry"
+        }
+      }
+    },
+    "concrete": {
+      "name": "Hormigones",
+      "materials": {
+        "hormigon_2400": {
+          "nombre": "Hormigón, 2400 kg/m³ (alta densidad)",
+          "densidad": 2400,
+          "calorEspecifico": 1000,
+          "conductividad": 2.0,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "concrete"
+        },
+        "hormigon_2200": {
+          "nombre": "Hormigón, 2200 kg/m³ (media densidad)",
+          "densidad": 2200,
+          "calorEspecifico": 1000,
+          "conductividad": 1.65,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "concrete"
+        },
+        "hormigon_2000": {
+          "nombre": "Hormigón, 2000 kg/m³",
+          "densidad": 2000,
+          "calorEspecifico": 1000,
+          "conductividad": 1.35,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "concrete"
+        },
+        "hormigon_1800": {
+          "nombre": "Hormigón, 1800 kg/m³",
+          "densidad": 1800,
+          "calorEspecifico": 1000,
+          "conductividad": 1.15,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "concrete"
+        },
+        "hormigon_1600": {
+          "nombre": "Hormigón ligero, 1600 kg/m³",
+          "densidad": 1600,
+          "calorEspecifico": 840,
+          "conductividad": 0.785,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "concrete"
+        }
+      }
+    },
+    "wood": {
+      "name": "Maderas",
+      "materials": {
+        "roble": {
+          "nombre": "Roble",
+          "densidad": 705,
+          "calorEspecifico": 1630,
+          "conductividad": 0.17,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "pino_sur": {
+          "nombre": "Pino del sur",
+          "densidad": 615,
+          "calorEspecifico": 1630,
+          "conductividad": 0.15,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "pino_blanco": {
+          "nombre": "Pino blanco oriental",
+          "densidad": 400,
+          "calorEspecifico": 1630,
+          "conductividad": 0.1,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "abeto": {
+          "nombre": "Abeto/abeto, pícea/pino/abeto",
+          "densidad": 445,
+          "calorEspecifico": 1630,
+          "conductividad": 0.12,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "cedro_rojo": {
+          "nombre": "Cedro rojo occidental",
+          "densidad": 350,
+          "calorEspecifico": 1630,
+          "conductividad": 0.09,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "contrachapado_500": {
+          "nombre": "Contrachapado, 500 kg/m³",
+          "densidad": 500,
+          "calorEspecifico": 1600,
+          "conductividad": 0.13,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "tablero_particulas_600": {
+          "nombre": "Tablero de partículas, 600 kg/m³",
+          "densidad": 600,
+          "calorEspecifico": 1700,
+          "conductividad": 0.14,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        },
+        "tablero_fibra_400": {
+          "nombre": "Tablero de fibra, 400 kg/m³",
+          "densidad": 400,
+          "calorEspecifico": 1700,
+          "conductividad": 0.1,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "wood"
+        }
+      }
+    },
+    "plaster": {
+      "name": "Yesos y Revoques",
+      "materials": {
+        "yeso_900": {
+          "nombre": "Yeso, 900 kg/m³",
+          "densidad": 900,
+          "calorEspecifico": 1000,
+          "conductividad": 0.3,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        },
+        "yeso_1200": {
+          "nombre": "Yeso, 1200 kg/m³",
+          "densidad": 1200,
+          "calorEspecifico": 1000,
+          "conductividad": 0.43,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        },
+        "placa_yeso": {
+          "nombre": "Placa de yeso (gypsum board)",
+          "densidad": 900,
+          "calorEspecifico": 1000,
+          "conductividad": 0.25,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        },
+        "revoque_yeso_1000": {
+          "nombre": "Revoque de yeso, 1000 kg/m³",
+          "densidad": 1000,
+          "calorEspecifico": 1000,
+          "conductividad": 0.4,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        },
+        "revoque_cemento": {
+          "nombre": "Revoque de cemento, arena",
+          "densidad": 1600,
+          "calorEspecifico": 1000,
+          "conductividad": 0.8,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        },
+        "revoque_perlita_400": {
+          "nombre": "Revoque de perlita, 400 kg/m³",
+          "densidad": 400,
+          "calorEspecifico": null,
+          "conductividad": 0.08,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "plaster"
+        }
+      }
+    },
+    "roofing": {
+      "name": "Cubiertas",
+      "materials": {
+        "tejas_asfalticas": {
+          "nombre": "Tejas asfálticas",
+          "densidad": 920,
+          "calorEspecifico": 1260,
+          "conductividad": null,
+          "resistencia": 0.078,
+          "espesor_mm": 12,
+          "categoria": "roofing"
+        },
+        "pizarra": {
+          "nombre": "Pizarra para cubiertas",
+          "densidad": null,
+          "calorEspecifico": 1260,
+          "conductividad": null,
+          "resistencia": 0.009,
+          "espesor_mm": 13,
+          "categoria": "roofing"
+        },
+        "asfalto_1900": {
+          "nombre": "Asfalto, 1900 kg/m³",
+          "densidad": 1900,
+          "calorEspecifico": null,
+          "conductividad": 0.58,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "roofing"
+        }
+      }
+    },
+    "flooring": {
+      "name": "Pavimentos",
+      "materials": {
+        "alfombra_peluda": {
+          "nombre": "Alfombra de pelo con almohadilla de caucho",
+          "densidad": 290,
+          "calorEspecifico": null,
+          "conductividad": null,
+          "resistencia": 0.28,
+          "espesor_mm": 11,
+          "categoria": "flooring"
+        },
+        "linoleo": {
+          "nombre": "Baldosa de linóleo/corcho",
+          "densidad": 465,
+          "calorEspecifico": null,
+          "conductividad": null,
+          "resistencia": 0.09,
+          "espesor_mm": 6.4,
+          "categoria": "flooring"
+        },
+        "pvc_caucho": {
+          "nombre": "Revestimiento de PVC/caucho",
+          "densidad": 1900,
+          "calorEspecifico": null,
+          "conductividad": 0.4,
+          "resistencia": 0.06,
+          "espesor_mm": 25,
+          "categoria": "flooring"
+        }
+      }
+    },
+    "metals": {
+      "name": "Metales",
+      "materials": {
+        "aluminio": {
+          "nombre": "Aluminio (aleación)",
+          "densidad": 2800,
+          "calorEspecifico": 880,
+          "conductividad": 160,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "metals"
+        },
+        "acero": {
+          "nombre": "Acero",
+          "densidad": 7800,
+          "calorEspecifico": 450,
+          "conductividad": 50,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "metals"
+        },
+        "acero_inoxidable": {
+          "nombre": "Acero inoxidable",
+          "densidad": 7900,
+          "calorEspecifico": 460,
+          "conductividad": 17,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "metals"
+        },
+        "cobre": {
+          "nombre": "Cobre",
+          "densidad": 8900,
+          "calorEspecifico": 380,
+          "conductividad": 380,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "metals"
+        },
+        "zinc": {
+          "nombre": "Zinc",
+          "densidad": 7200,
+          "calorEspecifico": 380,
+          "conductividad": 110,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "metals"
+        }
+      }
+    },
+    "stone": {
+      "name": "Piedras Naturales",
+      "materials": {
+        "granito": {
+          "nombre": "Granito",
+          "densidad": 2600,
+          "calorEspecifico": 1000,
+          "conductividad": 2.8,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "stone"
+        },
+        "marmol": {
+          "nombre": "Mármol",
+          "densidad": 2800,
+          "calorEspecifico": 1000,
+          "conductividad": 3.5,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "stone"
+        },
+        "caliza_dura": {
+          "nombre": "Caliza dura",
+          "densidad": 2200,
+          "calorEspecifico": 1000,
+          "conductividad": 1.7,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "stone"
+        },
+        "arenisca": {
+          "nombre": "Arenisca (sílice)",
+          "densidad": 2600,
+          "calorEspecifico": 1000,
+          "conductividad": 2.3,
+          "resistencia": null,
+          "espesor_mm": null,
+          "categoria": "stone"
+        }
+      }
+    }
+  }
+}
