@@ -19,8 +19,7 @@
   ],
   "author": "Roberto Romero Diaz",
   "license": "MIT",
-  "devEngines": {
-     },
+  "devEngines": {},
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.0",
     "@vitejs/plugin-react": "^6.0.2",

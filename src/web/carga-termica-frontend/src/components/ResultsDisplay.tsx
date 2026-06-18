@@ -1,4 +1,5 @@
 import type { calculateLoads } from "../../../../core/rtsEngine";
+export { default as ResultsSkeleton } from "./ResultsSkeleton";
 
 interface ResultsDisplayProps {
   results: ReturnType<typeof calculateLoads>;
@@ -11,6 +12,11 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
       maximumFractionDigits: 1,
     });
 
+  const coolingPeopleLoad =
+    results.cooling.desglose.cargaSensiblePersonas + results.cooling.desglose.cargaLatentePersonas;
+  const heatingPeopleLoad =
+    results.heating.desglose.cargaSensiblePersonas + results.heating.desglose.cargaLatentePersonas;
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <h2 className="mb-5 border-b border-slate-200 pb-3 text-xl font-bold text-slate-800">Resulado del Calculo</h2>
@@ -22,12 +28,13 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
 
         <h3 className="mt-3 border-t border-sky-100 pt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">Desglose</h3>
         <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2"> {/* contenedor layout */}
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Transmision: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.transmision)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga solar: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.solar)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.personas)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.luces)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.equipos)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.infiltracion)} W/m²K</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Transmision: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.transmision)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga solar: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.solar)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(coolingPeopleLoad)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.luces)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.equipos)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.cargaLatenteInfiltracion)} W</span></p>
+
         </div>
       </section>
 
@@ -35,18 +42,18 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
 
       <section className="mb-6 rounded-lg bg-orange-50/30 p-4">
         <label className="flex items-center gap-2 text-lg font-bold text-orange-700">🔥 Calefaccion (Invierno)</label>
-        <p className="mt-3 text-3xl font-bold font-mono text-teal-700">watts: {formatNumber(results.heating.watts)} <span className="ml-1 text-sm font-normal text-slate-500">W/m²K</span></p>
-        <p className="text-3xl font-bold font-mono text-teal-700">BTU/h: {formatNumber(results.heating.btuH)} <span className="ml-1 text-sm font-normal text-slate-500">W/m²K</span></p>
-        <p className="text-3xl font-bold font-mono text-teal-700">Toneladas: {formatNumber(results.cooling.TR)} TR</p>
+        <p className="mt-3 text-3xl font-bold font-mono text-teal-700">watts: {formatNumber(results.heating.watts)}</p>
+        <p className="text-3xl font-bold font-mono text-teal-700">BTU/h: {formatNumber(results.heating.btuH)}</p>
+        <p className="text-3xl font-bold font-mono text-teal-700">Toneladas: {formatNumber(results.heating.TR)}</p>
 
         <h3 className="mt-3 border-t border-orange-100 pt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">Desglose</h3>
         <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2"> {/* contenedor layout */}
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Transmision: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.transmision)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga solar: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.solar)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.personas)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.luces)} W/m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.equipos)} W /m²K</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.infiltracion)} W/m²K</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Transmision: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.transmision)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga solar: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.solar)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(heatingPeopleLoad)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.luces)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.equipos)} W </span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.infiltracion)} W</span></p>
         </div>
       </section>
 

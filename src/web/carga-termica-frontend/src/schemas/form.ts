@@ -1,9 +1,13 @@
 import { z } from 'zod';
+import { actividadesDB } from '../../../../core/actividadesPersBD';
+import type { ActividadType } from '../../../../core/interfaces';
 
 // Mensajes de validación reutilizables
 const POSITIVE_NUMBER = "Debe ser mayor a 0";
 const NONNEGATIVE_NUMBER = "No puede ser negativo";
 const INTEGER_NUMBER = "Debe ser un número entero";
+
+const actividadesValidas = Object.keys(actividadesDB) as [ActividadType, ...ActividadType[]];
 
 export const FormSchema = z.object({
   // Áreas de muros por orientación (m²)
@@ -39,6 +43,10 @@ export const FormSchema = z.object({
     .nonnegative(NONNEGATIVE_NUMBER)
     .int(INTEGER_NUMBER),
 
+  tipoActividad: z.enum(actividadesValidas, {
+    error: "Selecciona un tipo de actividad",
+  }),
+
   potenciaLuces: z
     .number()
     .nonnegative(NONNEGATIVE_NUMBER),
@@ -56,17 +64,69 @@ export const FormSchema = z.object({
     .string()
     .min(1, "Selecciona una ciudad"),
 
+  pais: z
+    .string()
+    .min(1, "Selecciona un país"),
+
+  latitud: z
+    .number()
+    .min(-90)
+    .max(90),
+
+  longitud: z
+    .number()
+    .min(-180)
+    .max(180),
+
   tipoMaterial: z
     .string()
     .min(1, "Selecciona un material"),
 
-  orientacion: z
-    .enum(["N", "S", "E", "O"]),
-
   nombreProyecto: z
     .string()
-    .max(255, "El nombre no puede exceder 255 caracteres")
-    .optional()
+    .optional(),
+
+  tempDisenoVerano: z
+    .number()
+    .optional(),
+
+  tempDisenoInvierno: z
+    .number()
+    .optional(),
+
+  radiacionSolar: z
+    .number()
+    .optional(),
+
+  humedadRelativaExterior: z
+    .number()
+    .min(0)
+    .max(100),
+
+  presionAtmosferica: z
+    .number()
+    .positive(POSITIVE_NUMBER),
+
+  humedadRelativaInterior: z
+    .number()
+    .min(30)
+    .max(80),
+
+  alturaEdificio: z
+    .number(),
+
+  areaPiso: z
+    .number(),
+
+  shieldingClass: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+  ]),
+
+  velocidadViento: z.number()
 });
 
 export type FormData = z.infer<typeof FormSchema>;
