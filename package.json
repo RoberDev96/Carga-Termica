@@ -11,6 +11,7 @@
     "dev": "pnpm -F carga-termica-frontend dev",
     "build": "pnpm -F carga-termica-frontend build",
     "lint": "pnpm -F carga-termica-frontend lint",
+    "report": "npx tsx scripts/generate-report.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -24,6 +25,7 @@
     "@tailwindcss/vite": "^4.3.0",
     "@vitejs/plugin-react": "^6.0.2",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "vite": "^8.0.14",
     "vitest": "^4.1.7"
