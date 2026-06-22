@@ -21,7 +21,7 @@ export function calculateCoolingLoad(config: BuildingConfig) {
 
   const { areaMurosEste, areaMurosNorte, areaMurosOeste, areaMurosSur, areaVentanasEste, areaVentanasNorte, areaVentanasOeste, areaVentanasSur, ciudad, numPersonas, potenciaEquipos, potenciaLuces, temperaturaInterior, materialMuro, materialVentana, radiacionSolar, tempDisenoVerano, tipoActividad, humedadRelativaExterior, humedadRelativaInterior, presionAtmosferica, alturaEdificio, areaPiso, shieldingClass, velocidadViento } = config
 
-  const { factorDeInfiltracion, factorSeguridad, factorSombreado, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
+  const { factorSeguridad, factorSombreado, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
 
   //Validaccion del clima
   let tempExterior = tempDisenoVerano
@@ -168,7 +168,7 @@ export function calculateHeatingLoad(config: BuildingConfig) {
 
   const { areaMurosEste, areaMurosNorte, areaMurosOeste, areaMurosSur, areaVentanasEste, areaVentanasNorte, areaVentanasOeste, areaVentanasSur, ciudad, numPersonas, potenciaEquipos, potenciaLuces, temperaturaInterior, materialMuro, materialVentana, radiacionSolar, tempDisenoInvierno, tipoActividad, humedadRelativaExterior, humedadRelativaInterior, presionAtmosferica, alturaEdificio, areaPiso, shieldingClass, velocidadViento } = config
 
-  const { factorDeInfiltracionInvierno, factorSeguridad, factorSombreadoInvierno, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
+  const { factorSeguridad, factorSombreadoInvierno, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
 
   let tempExterior = tempDisenoInvierno
 
