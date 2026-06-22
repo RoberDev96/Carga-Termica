@@ -6,14 +6,17 @@ import { useLocationData } from '../hooks/useLocationData';
 import { useEffect, useState } from 'react';
 import { useClimateData } from '../hooks/useClimateData';
 import { ACTIVIDAD_DEFAULT, actividadesDB } from '../../../../core/actividadesPersBD';
-import { MaterialSelector } from './MaterialSelector';
-
+import { SurfaceInputModal } from './SurfaceInputModal';
+import { SurfaceSummary } from './SurfaceSummary';
 
 interface InputFormProps {
   onSubmit: (data: FormData) => void
 }
 
 export const InputForm = ({ onSubmit }: InputFormProps) => {
+
+  const [isWallModalOpen, setIsWallModalOpen] = useState(false);
+  const [isWindowModalOpen, setIsWindowModalOpen] = useState(false);
 
   const { countries, cities, selectedCountry, loadingCountries, loadingCities, handleCountryChange,
     selectCityByName, selectedCity
@@ -27,7 +30,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
     enabled: !!selectedCoords,
   });
 
-  const { register, handleSubmit, setValue, trigger, control, formState: { errors } } = useForm<FormData>({
+  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       areaMurosNorte: 40,
@@ -50,7 +53,8 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       pais: "",
       latitud: 0,
       longitud: 0,
-      tipoMaterial: "ladrilloHueco",
+      materialMuro: "ladrilloHueco",
+      materialVentana: "vidrio_soda_cal",
       alturaEdificio: 3,
       areaPiso: 100,
       shieldingClass: 3,
@@ -59,10 +63,64 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
     }
   })
 
-  const selectedMaterial = useWatch({
+  const [
+    areaMurosNorte = 0,
+    areaMurosSur = 0,
+    areaMurosEste = 0,
+    areaMurosOeste = 0,
+    areaVentanasNorte = 0,
+    areaVentanasSur = 0,
+    areaVentanasEste = 0,
+    areaVentanasOeste = 0,
+  ] = useWatch({
     control,
-    name: "tipoMaterial",
+    name: [
+      "areaMurosNorte",
+      "areaMurosSur",
+      "areaMurosEste",
+      "areaMurosOeste",
+      "areaVentanasNorte",
+      "areaVentanasSur",
+      "areaVentanasEste",
+      "areaVentanasOeste",
+    ],
   });
+
+  const [selectedWallMaterial = "", selectedWindowMaterial = ""] = useWatch({
+    control,
+    name: ["materialMuro", "materialVentana"],
+  });
+
+  const wallValues = {
+    norte: areaMurosNorte,
+    sur: areaMurosSur,
+    este: areaMurosEste,
+    oeste: areaMurosOeste,
+  };
+
+  // Valores de ventanas
+  const windowValues = {
+    norte: areaVentanasNorte,
+    sur: areaVentanasSur,
+    este: areaVentanasEste,
+    oeste: areaVentanasOeste,
+  };
+
+  const handleWallSave = (values: { norte: number; sur: number; este: number; oeste: number }, materialId: string) => {
+    setValue('areaMurosNorte', values.norte, { shouldDirty: true, shouldValidate: true });
+    setValue('areaMurosSur', values.sur, { shouldDirty: true, shouldValidate: true });
+    setValue('areaMurosEste', values.este, { shouldDirty: true, shouldValidate: true });
+    setValue('areaMurosOeste', values.oeste, { shouldDirty: true, shouldValidate: true });
+    setValue('materialMuro', materialId);
+  };
+
+  const handleWindowSave = (values: { norte: number; sur: number; este: number; oeste: number }, materialId: string) => {
+    setValue('areaVentanasNorte', values.norte, { shouldDirty: true, shouldValidate: true });
+    setValue('areaVentanasSur', values.sur, { shouldDirty: true, shouldValidate: true });
+    setValue('areaVentanasEste', values.este, { shouldDirty: true, shouldValidate: true });
+    setValue('areaVentanasOeste', values.oeste, { shouldDirty: true, shouldValidate: true });
+    setValue('materialVentana', materialId);
+  };
 
   const onCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const countryCode = e.target.value;
@@ -165,54 +223,75 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
         </div>
       )}
 
-      {/* Ahora - Muros por orientación */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Muros - Norte (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaMurosNorte", { valueAsNumber: true })} />
-          {errors.areaMurosNorte && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaMurosNorte.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Muros - Sur (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaMurosSur", { valueAsNumber: true })} />
-          {errors.areaMurosSur && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaMurosSur.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Muros - Este (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaMurosEste", { valueAsNumber: true })} />
-          {errors.areaMurosEste && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaMurosEste.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Muros - Oeste (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaMurosOeste", { valueAsNumber: true })} />
-          {errors.areaMurosOeste && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaMurosOeste.message}</span>}
-        </div>
+      {/* Áreas de Muros */}
+      <div className="space-y-2">
+        <label className="block text-sm font-semibold text-slate-700">🧱 Áreas de Muros</label>
+        <SurfaceSummary
+          label="Muros"
+          values={wallValues}
+          unit="m²"
+          icon="🧱"
+          color="text-sky-600"
+          onClick={() => setIsWallModalOpen(true)}
+        />
+        {errors.areaMurosNorte && (
+          <span className="text-sm text-red-600">⚠️ {errors.areaMurosNorte.message}</span>
+        )}
       </div>
 
-      {/* Ventanas por orientación */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Ventanas - Norte (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaVentanasNorte", { valueAsNumber: true })} />
-          {errors.areaVentanasNorte && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaVentanasNorte.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Ventanas - Sur (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaVentanasSur", { valueAsNumber: true })} />
-          {errors.areaVentanasSur && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaVentanasSur.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Ventanas - Este (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaVentanasEste", { valueAsNumber: true })} />
-          {errors.areaVentanasEste && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaVentanasEste.message}</span>}
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-700">Ventanas - Oeste (m²)</label>
-          <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("areaVentanasOeste", { valueAsNumber: true })} />
-          {errors.areaVentanasOeste && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.areaVentanasOeste.message}</span>}
-        </div>
+      {/* Áreas de Ventanas */}
+      <div className="space-y-2">
+        <label className="block text-sm font-semibold text-slate-700">🪟 Áreas de Ventanas</label>
+        <SurfaceSummary
+          label="Ventanas"
+          values={windowValues}
+          unit="m²"
+          icon="🪟"
+          color="text-blue-600"
+          onClick={() => setIsWindowModalOpen(true)}
+        />
+        {errors.areaVentanasNorte && (
+          <span className="text-sm text-red-600">⚠️ {errors.areaVentanasNorte.message}</span>
+        )}
       </div>
 
+      {/* Modales */}
+      {
+        isWallModalOpen && (
+          <SurfaceInputModal
+            isOpen={isWallModalOpen}
+            onClose={() => setIsWallModalOpen(false)}
+            onSave={handleWallSave}
+            title="Áreas de Muros"
+            description="Ingresa el área de muros para cada orientación y selecciona el material"
+            initialValues={wallValues}
+            initialMaterial={selectedWallMaterial || 'ladrilloHueco'}
+            unit="m²"
+            icon="🧱"
+            color="text-sky-600"
+            materialLabel="Material de Muros"
+            materialCategory="Mampostería|Hormigones|Aislamientos|Maderas" />
+        )
+      }
+
+      {
+        isWindowModalOpen && (
+          <SurfaceInputModal
+            isOpen={isWindowModalOpen}
+            onClose={() => setIsWindowModalOpen(false)}
+            onSave={handleWindowSave}
+            title="Áreas de Ventanas"
+            description="Ingresa el área de ventanas para cada orientación y selecciona el tipo de vidrio"
+            initialValues={windowValues}
+            initialMaterial={selectedWindowMaterial || 'vidrio_soda_cal'}
+            unit="m²"
+            icon="🪟"
+            color="text-blue-600"
+            materialLabel="Tipo de Vidrio"
+            materialCategory="Vidrios" // Filtrar solo vidrios
+          />
+        )
+      }
       {/* Infiltracion */}
       {/*  Después de los campos de áreas, agregar: */}
       <h3 className="font-semibold text-slate-700 mt-4">Datos del Edificio para Infiltración</h3>
@@ -297,16 +376,8 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
         <small className="text-xs text-slate-500">ASHRAE recomienda 50-60% para confort</small>
       </div>
 
-      <div>
-        <MaterialSelector
-          value={selectedMaterial || ""}
-          onChange={(value) => setValue("tipoMaterial", value, { shouldValidate: true })}
-          onBlur={() => trigger("tipoMaterial")}
-          error={errors.tipoMaterial?.message}
-        />
-      </div>
 
       <button className="mt-6 w-full rounded-lg bg-linear-to-r from-sky-600 to-sky-700 py-3 font-bold text-white shadow-md transition-all hover:from-sky-700 hover:to-sky-800 hover:shadow-lg" type='submit'>✅ Calcular</button>
-    </form>
+    </form >
   )
 }

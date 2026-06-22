@@ -6,7 +6,7 @@ import ResultsSkeleton from "./components/ResultsSkeleton";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-const ResultsDisplay = lazy(() => import("./components/ResultsDisplay"))
+const ResultsModal = lazy(() => import("./components/ResultsModal"));
 
 function App() {
 
@@ -31,7 +31,7 @@ function App() {
           {result && (
             <Suspense
               fallback={<ResultsSkeleton />}>
-              <ResultsDisplay results={result} />
+              <ResultsModal results={result} onClose={() => setResult(null)} />
             </Suspense>
           )}
         </div>

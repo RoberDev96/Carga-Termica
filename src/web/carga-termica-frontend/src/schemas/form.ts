@@ -78,9 +78,13 @@ export const FormSchema = z.object({
     .min(-180)
     .max(180),
 
-  tipoMaterial: z
+  materialMuro: z
     .string()
-    .min(1, "Selecciona un material"),
+    .min(1, "Selecciona un material para muros"),
+
+  materialVentana: z
+    .string()
+    .min(1, "Selecciona un material para ventanas"),
 
   nombreProyecto: z
     .string()

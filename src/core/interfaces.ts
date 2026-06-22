@@ -7,6 +7,18 @@ export interface ClimaData {
   radiacionSolar: number;
 }
 
+export interface PropiedadesVidrio {
+  uValor: number;
+  shgc?: number;     
+  vt?: number;       
+  tipo: 'simple' | 'doble' | 'triple' | 'laminado';
+  gas?: 'aire' | 'argon' | 'krypton' | 'xenon';
+  lowE?: boolean;
+  coating?: 'reflectante' | 'absorbente' | 'none';
+  seguridad?: 'templado' | 'laminado' | 'none';
+  altaGanancia?: boolean;
+}
+
 export interface MaterialData {
   nombre: string;
   resistenciaTermica: number;
@@ -15,7 +27,9 @@ export interface MaterialData {
   conductividad?: number;
   espesor_mm?: number;
   categoria?: string;
+  propiedades?: PropiedadesVidrio;  // Nuevo: para vidrios
 }
+
 
 // Tipos de actividad según ASHRAE
 export type ActividadType =
@@ -68,8 +82,9 @@ export interface BuildingConfig {
   // Condiciones
   temperaturaInterior: number;
 
-  // Materiales (por ahora, un solo tipo para todos los muros)
-  tipoMaterial: string;
+  //material
+  materialMuro: string;
+  materialVentana: string;
 
   // Ubicación
   ciudad: string;

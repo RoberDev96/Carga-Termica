@@ -1,11 +1,16 @@
 import type { calculateLoads } from "../../../../core/rtsEngine";
+import { DesgloseChart } from './DesgloseChart';
 export { default as ResultsSkeleton } from "./ResultsSkeleton";
 
 interface ResultsDisplayProps {
   results: ReturnType<typeof calculateLoads>;
+  unidad?: 'W' | 'BTU/h';
 }
 
-const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
+const ResultsDisplay = ({ results, unidad = "W" }: ResultsDisplayProps) => {
+
+  const { cooling, heating } = results;
+
   const formatNumber = (value: number) =>
     value.toLocaleString(undefined, {
       minimumFractionDigits: 1,
@@ -16,6 +21,50 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
     results.cooling.desglose.cargaSensiblePersonas + results.cooling.desglose.cargaLatentePersonas;
   const heatingPeopleLoad =
     results.heating.desglose.cargaSensiblePersonas + results.heating.desglose.cargaLatentePersonas;
+
+  const coolingInfiltrationLoad =
+    results.cooling.desglose.infiltracion + results.cooling.desglose.cargaLatenteInfiltracion;
+  const heatingInfiltrationLoad =
+    results.heating.desglose.infiltracion + results.heating.desglose.cargaLatenteInfiltracion;
+
+  const coolingBaseTotal =
+    cooling.desglose.transmision +
+    cooling.desglose.solar +
+    coolingPeopleLoad +
+    cooling.desglose.luces +
+    cooling.desglose.equipos +
+    coolingInfiltrationLoad;
+
+  const heatingBaseTotal =
+    heating.desglose.transmision -
+    heating.desglose.solar +
+    heatingPeopleLoad +
+    heating.desglose.luces +
+    heating.desglose.equipos +
+    heatingInfiltrationLoad;
+
+  const coolingSafetyFactor = cooling.watts - coolingBaseTotal;
+  const heatingSafetyFactor = heating.watts - heatingBaseTotal;
+
+  const coolingData = {
+    transmision: cooling.desglose.transmision,
+    solar: cooling.desglose.solar,
+    personas: coolingPeopleLoad,
+    luces: cooling.desglose.luces,
+    equipos: cooling.desglose.equipos,
+    infiltracion: coolingInfiltrationLoad,
+    factorSeguridad: coolingSafetyFactor,
+  };
+
+  const heatingData = {
+    transmision: heating.desglose.transmision,
+    solar: -heating.desglose.solar,
+    personas: heatingPeopleLoad,
+    luces: heating.desglose.luces,
+    equipos: heating.desglose.equipos,
+    infiltracion: heatingInfiltrationLoad,
+    factorSeguridad: heatingSafetyFactor,
+  };
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md">
@@ -33,7 +82,8 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(coolingPeopleLoad)} W</span></p>
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.luces)} W</span></p>
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.equipos)} W</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.cooling.desglose.cargaLatenteInfiltracion)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(coolingInfiltrationLoad)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Factor de seguridad: <span className="font-mono font-semibold text-slate-800">{formatNumber(coolingSafetyFactor)} W</span></p>
 
         </div>
       </section>
@@ -44,16 +94,17 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
         <label className="flex items-center gap-2 text-lg font-bold text-orange-700">🔥 Calefaccion (Invierno)</label>
         <p className="mt-3 text-3xl font-bold font-mono text-teal-700">watts: {formatNumber(results.heating.watts)}</p>
         <p className="text-3xl font-bold font-mono text-teal-700">BTU/h: {formatNumber(results.heating.btuH)}</p>
-        <p className="text-3xl font-bold font-mono text-teal-700">Toneladas: {formatNumber(results.heating.TR)}</p>
+        <p className="text-3xl font-bold font-mono text-teal-700">Toneladas: {formatNumber(results.heating.TR)} TR</p>
 
         <h3 className="mt-3 border-t border-orange-100 pt-3 text-sm font-semibold tracking-wide text-slate-500 uppercase">Desglose</h3>
         <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-2"> {/* contenedor layout */}
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Transmision: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.transmision)} W</span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga solar: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.solar)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Ganancia solar: <span className="font-mono font-semibold text-emerald-700">-{formatNumber(results.heating.desglose.solar)} W</span></p>
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por persona: <span className="font-mono font-semibold text-slate-800">{formatNumber(heatingPeopleLoad)} W</span></p>
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga iluminacion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.luces)} W</span></p>
           <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por Equipos: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.equipos)} W </span></p>
-          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(results.heating.desglose.infiltracion)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Carga por infiltracion: <span className="font-mono font-semibold text-slate-800">{formatNumber(heatingInfiltrationLoad)} W</span></p>
+          <p className="flex items-center justify-between gap-4 text-sm text-slate-600">Factor de seguridad: <span className="font-mono font-semibold text-slate-800">{formatNumber(heatingSafetyFactor)} W</span></p>
         </div>
       </section>
 
@@ -65,6 +116,21 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
           <p className="flex justify-between gap-3 text-xs text-slate-600">ΔT calentamiento: <span className="font-mono font-medium text-slate-800">{formatNumber(results.heating.detalles.deltaT)} °C</span></p>
         </div>
       </section>
+      {/* Gráficos */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <DesgloseChart
+          data={coolingData}
+          title="❄️ Desglose - Enfriamiento (Verano)"
+          type="cooling"
+          unidad={unidad}
+        />
+        <DesgloseChart
+          data={heatingData}
+          title="🔥 Desglose - Calefacción (Invierno)"
+          type="heating"
+          unidad={unidad}
+        />
+      </div>
     </div>
   )
 }

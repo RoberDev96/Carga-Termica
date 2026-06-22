@@ -23,7 +23,7 @@ export const climaDB: Record<string, ClimaData> = {
   },
   bilbao: {
     tempDisenoVerano: 32,
-    tempDisenoInvierno: 0,
+    tempDisenoInvierno: 2,
     radiacionSolar: 230,
     nombre: 'Bilbao'
   },
@@ -363,7 +363,229 @@ export const materialesDB: Record<string, MaterialData> = {
     densidad: 500,
     calorEspecifico: 1600
   },
-  ...ashraeMaterials
+
+  vidrio_simple: {
+    nombre: 'Vidrio simple 4mm (U=5.8)',
+    resistenciaTermica: 0.017,  // R = t/k, 4mm/1.0 = 0.004, con resistencias superficiales no incluidas
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 1.0,
+    espesor_mm: 4,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 5.8,
+      shgc: 0.87,
+      vt: 0.90,
+      tipo: 'simple',
+    },
+  },
+
+  // 2. Vidrio doble estándar (aire)
+  vidrio_doble_estandar: {
+    nombre: 'Doble vidrio 4/12/4 - aire (U=2.8)',
+    resistenciaTermica: 0.36,  // R = 1/2.8 = 0.357
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.9,
+    espesor_mm: 20,  // 4 + 12 + 4
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 2.8,
+      shgc: 0.76,
+      vt: 0.81,
+      tipo: 'doble',
+      gas: 'aire',
+    },
+  },
+
+  // 3. Vidrio doble Low-E (argón)
+  vidrio_doble_lowe_argon: {
+    nombre: 'Doble vidrio Low-E 4/16/4 - argón (U=1.6)',
+    resistenciaTermica: 0.625,  // R = 1/1.6
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.8,
+    espesor_mm: 24,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 1.6,
+      shgc: 0.70,
+      vt: 0.75,
+      tipo: 'doble',
+      gas: 'argon',
+      lowE: true,
+    },
+  },
+
+  // 4. Vidrio doble Low-E (argón) alto rendimiento
+  vidrio_doble_lowe_argon_hp: {
+    nombre: 'Doble vidrio Low-E 4/16/4 - argón (U=1.4)',
+    resistenciaTermica: 0.714,  // R = 1/1.4
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.7,
+    espesor_mm: 24,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 1.4,
+      shgc: 0.65,
+      vt: 0.72,
+      tipo: 'doble',
+      gas: 'argon',
+      lowE: true,
+    },
+  },
+
+  // 5. Vidrio triple estándar (aire)
+  vidrio_triple_estandar: {
+    nombre: 'Triple vidrio 4/12/4/12/4 - aire (U=1.8)',
+    resistenciaTermica: 0.555,  // R = 1/1.8
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.85,
+    espesor_mm: 36,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 1.8,
+      shgc: 0.68,
+      vt: 0.73,
+      tipo: 'triple',
+      gas: 'aire',
+    },
+  },
+
+  // 6. Vidrio triple Low-E (argón)
+  vidrio_triple_lowe_argon: {
+    nombre: 'Triple vidrio Low-E 4/12/4/12/4 - argón (U=1.1)',
+    resistenciaTermica: 0.909,  // R = 1/1.1
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.65,
+    espesor_mm: 36,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 1.1,
+      shgc: 0.60,
+      vt: 0.68,
+      tipo: 'triple',
+      gas: 'argon',
+      lowE: true,
+    },
+  },
+
+  // 7. Vidrio triple Low-E (kriptón) - máximo rendimiento
+  vidrio_triple_lowe_krypton: {
+    nombre: 'Triple vidrio Low-E 4/12/4/12/4 - kriptón (U=0.8)',
+    resistenciaTermica: 1.25,  // R = 1/0.8
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.5,
+    espesor_mm: 36,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 0.8,
+      shgc: 0.55,
+      vt: 0.65,
+      tipo: 'triple',
+      gas: 'krypton',
+      lowE: true,
+    },
+  },
+
+  // 8. Vidrio control solar (reflectante)
+  vidrio_control_solar: {
+    nombre: 'Vidrio control solar reflectante (U=2.0)',
+    resistenciaTermica: 0.50,
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.8,
+    espesor_mm: 20,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 2.0,
+      shgc: 0.40,
+      vt: 0.50,
+      tipo: 'doble',
+      gas: 'aire',
+      coating: 'reflectante',
+    },
+  },
+
+  // 9. Vidrio control solar (absorbente/tintado)
+  vidrio_absorbente: {
+    nombre: 'Vidrio control solar tintado (U=2.2)',
+    resistenciaTermica: 0.455,
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.85,
+    espesor_mm: 20,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 2.2,
+      shgc: 0.55,
+      vt: 0.60,
+      tipo: 'doble',
+      gas: 'aire',
+      coating: 'absorbente',
+    },
+  },
+
+  // 10. Vidrio templado (seguridad)
+  vidrio_templado: {
+    nombre: 'Vidrio templado 4mm (U=5.8)',
+    resistenciaTermica: 0.017,
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 1.0,
+    espesor_mm: 4,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 5.8,
+      shgc: 0.84,
+      vt: 0.88,
+      tipo: 'simple',
+      seguridad: 'templado',
+    },
+  },
+
+  // 11. Vidrio laminado (seguridad acústica)
+  vidrio_laminado: {
+    nombre: 'Vidrio laminado 4/0.76/4 (U=5.8)',
+    resistenciaTermica: 0.017,
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 1.0,
+    espesor_mm: 8.76,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 5.8,
+      shgc: 0.82,
+      vt: 0.86,
+      tipo: 'laminado',
+      seguridad: 'laminado',
+    },
+  },
+
+  // 12. Vidrio de alta ganancia solar (climas fríos)
+  vidrio_alta_ganancia: {
+    nombre: 'Vidrio alta ganancia solar (U=1.8)',
+    resistenciaTermica: 0.555,
+    densidad: 2500,
+    calorEspecifico: 840,
+    conductividad: 0.8,
+    espesor_mm: 24,
+    categoria: 'Vidrios',
+    propiedades: {
+      uValor: 1.8,
+      shgc: 0.78,
+      vt: 0.82,
+      tipo: 'doble',
+      gas: 'argon',
+      lowE: true,
+      altaGanancia: true,
+    },
+  },
+  ...ashraeMaterials,
 };
 
 // Factores de ganancia solar (W/m²) - ASHRAE valores típicos

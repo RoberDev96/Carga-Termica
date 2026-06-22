@@ -12,7 +12,8 @@
     "build": "pnpm -F carga-termica-frontend build",
     "lint": "pnpm -F carga-termica-frontend lint",
     "report": "npx tsx scripts/generate-report.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test:unit": "vitest run",
+    "test": "pnpm -w test:unit"
   },
   "keywords": [
     "hvac",
