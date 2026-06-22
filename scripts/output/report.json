@@ -1,0 +1,1659 @@
+[
+  {
+    "city": "madrid",
+    "climate": {
+      "tempDisenoVerano": 37,
+      "tempDisenoInvierno": -3,
+      "radiacionSolar": 280,
+      "nombre": "Madrid"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "madrid",
+      "tempDisenoVerano": 37,
+      "tempDisenoInvierno": -3,
+      "radiacionSolar": 280
+    },
+    "result": {
+      "cooling": {
+        "watts": 23342,
+        "btuH": 79643,
+        "TR": 6.64,
+        "desglose": {
+          "transmision": 2662,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 3098,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1566
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 13,
+          "tempExterior": 37,
+          "radiacionSolar": 280,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 9959,
+        "btuH": 33981,
+        "TR": 2.83,
+        "desglose": {
+          "transmision": 5527,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 3255
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 27,
+          "tempExterior": -3,
+          "radiacionSolar": 280,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.1510713263008
+  },
+  {
+    "city": "barcelona",
+    "climate": {
+      "tempDisenoVerano": 34,
+      "tempDisenoInvierno": 1,
+      "radiacionSolar": 260,
+      "nombre": "Barcelona"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "barcelona",
+      "tempDisenoVerano": 34,
+      "tempDisenoInvierno": 1,
+      "radiacionSolar": 260
+    },
+    "result": {
+      "cooling": {
+        "watts": 21079,
+        "btuH": 71922,
+        "TR": 5.99,
+        "desglose": {
+          "transmision": 2048,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 2187,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1205
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 10,
+          "tempExterior": 34,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 8397,
+        "btuH": 28651,
+        "TR": 2.39,
+        "desglose": {
+          "transmision": 4709,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 2772
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 23,
+          "tempExterior": 1,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0885343670329
+  },
+  {
+    "city": "sevilla",
+    "climate": {
+      "tempDisenoVerano": 41,
+      "tempDisenoInvierno": 2,
+      "radiacionSolar": 310,
+      "nombre": "Sevilla"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "sevilla",
+      "tempDisenoVerano": 41,
+      "tempDisenoInvierno": 2,
+      "radiacionSolar": 310
+    },
+    "result": {
+      "cooling": {
+        "watts": 26644,
+        "btuH": 90910,
+        "TR": 7.58,
+        "desglose": {
+          "transmision": 3480,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 4548,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 2049
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 17,
+          "tempExterior": 41,
+          "radiacionSolar": 310,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 8007,
+        "btuH": 27320,
+        "TR": 2.28,
+        "desglose": {
+          "transmision": 4504,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 2652
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 22,
+          "tempExterior": 2,
+          "radiacionSolar": 310,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.2344371903083
+  },
+  {
+    "city": "bilbao",
+    "error": "No se encuentran los datos climaticos para la ciudad bilbao"
+  },
+  {
+    "city": "valencia",
+    "climate": {
+      "tempDisenoVerano": 35,
+      "tempDisenoInvierno": 2,
+      "radiacionSolar": 270,
+      "nombre": "Valencia"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "valencia",
+      "tempDisenoVerano": 35,
+      "tempDisenoInvierno": 2,
+      "radiacionSolar": 270
+    },
+    "result": {
+      "cooling": {
+        "watts": 21815,
+        "btuH": 74433,
+        "TR": 6.2,
+        "desglose": {
+          "transmision": 2252,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 2476,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1325
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 11,
+          "tempExterior": 35,
+          "radiacionSolar": 270,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 8007,
+        "btuH": 27320,
+        "TR": 2.28,
+        "desglose": {
+          "transmision": 4504,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 2652
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 22,
+          "tempExterior": 2,
+          "radiacionSolar": 270,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.10938121684495
+  },
+  {
+    "city": "malaga",
+    "climate": {
+      "tempDisenoVerano": 38,
+      "tempDisenoInvierno": 5,
+      "radiacionSolar": 290,
+      "nombre": "Málaga"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "malaga",
+      "tempDisenoVerano": 38,
+      "tempDisenoInvierno": 5,
+      "radiacionSolar": 290
+    },
+    "result": {
+      "cooling": {
+        "watts": 24135,
+        "btuH": 82349,
+        "TR": 6.86,
+        "desglose": {
+          "transmision": 2866,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 3433,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1687
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 14,
+          "tempExterior": 38,
+          "radiacionSolar": 290,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 6835,
+        "btuH": 23322,
+        "TR": 1.94,
+        "desglose": {
+          "transmision": 3890,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 2290
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 19,
+          "tempExterior": 5,
+          "radiacionSolar": 290,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.17191458635676
+  },
+  {
+    "city": "zaragoza",
+    "climate": {
+      "tempDisenoVerano": 39,
+      "tempDisenoInvierno": -2,
+      "radiacionSolar": 275,
+      "nombre": "Zaragoza"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "zaragoza",
+      "tempDisenoVerano": 39,
+      "tempDisenoInvierno": -2,
+      "radiacionSolar": 275
+    },
+    "result": {
+      "cooling": {
+        "watts": 24949,
+        "btuH": 85126,
+        "TR": 7.09,
+        "desglose": {
+          "transmision": 3071,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 3787,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1807
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 15,
+          "tempExterior": 39,
+          "radiacionSolar": 275,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 9569,
+        "btuH": 32650,
+        "TR": 2.72,
+        "desglose": {
+          "transmision": 5323,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 3135
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 26,
+          "tempExterior": -2,
+          "radiacionSolar": 275,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.19275665023935
+  },
+  {
+    "city": "laHabana",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 260,
+      "nombre": "La Habana"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "laHabana",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 260
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1762,
+        "btuH": 6012,
+        "TR": 0.5,
+        "desglose": {
+          "transmision": 1229,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 723
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 6,
+          "tempExterior": 18,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "pinarDelRio",
+    "climate": {
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 255,
+      "nombre": "Pinar del Río"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "pinarDelRio",
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 255
+    },
+    "result": {
+      "cooling": {
+        "watts": 18972,
+        "btuH": 64733,
+        "TR": 5.39,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1407,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 31,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1371,
+        "btuH": 4678,
+        "TR": 0.39,
+        "desglose": {
+          "transmision": 1024,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 602
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 5,
+          "tempExterior": 19,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.02598663478625
+  },
+  {
+    "city": "artemisa",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 250,
+      "nombre": "Artemisa"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "artemisa",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 250
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1762,
+        "btuH": 6012,
+        "TR": 0.5,
+        "desglose": {
+          "transmision": 1229,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 723
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 6,
+          "tempExterior": 18,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "matanzas",
+    "climate": {
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 260,
+      "nombre": "Matanzas"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "matanzas",
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 260
+    },
+    "result": {
+      "cooling": {
+        "watts": 18972,
+        "btuH": 64733,
+        "TR": 5.39,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1407,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 31,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 2152,
+        "btuH": 7343,
+        "TR": 0.61,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 17,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.02598663478625
+  },
+  {
+    "city": "santaClara",
+    "climate": {
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 255,
+      "nombre": "Santa Clara"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "santaClara",
+      "tempDisenoVerano": 31,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 255
+    },
+    "result": {
+      "cooling": {
+        "watts": 18972,
+        "btuH": 64733,
+        "TR": 5.39,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1407,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 31,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 2152,
+        "btuH": 7343,
+        "TR": 0.61,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 17,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.02598663478625
+  },
+  {
+    "city": "cienfuegos",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 250,
+      "nombre": "Cienfuegos"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "cienfuegos",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 250
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 2152,
+        "btuH": 7343,
+        "TR": 0.61,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 17,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "camaguey",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 265,
+      "nombre": "Camagüey"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "camaguey",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 265
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 265,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1762,
+        "btuH": 6012,
+        "TR": 0.5,
+        "desglose": {
+          "transmision": 1229,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 723
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 6,
+          "tempExterior": 18,
+          "radiacionSolar": 265,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "ciegoDeAvila",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 255,
+      "nombre": "Ciego de Ávila"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "ciegoDeAvila",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 18,
+      "radiacionSolar": 255
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1762,
+        "btuH": 6012,
+        "TR": 0.5,
+        "desglose": {
+          "transmision": 1229,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 723
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 6,
+          "tempExterior": 18,
+          "radiacionSolar": 255,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "sanctiSpiritus",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 250,
+      "nombre": "Sancti Spíritus"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "sanctiSpiritus",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 17,
+      "radiacionSolar": 250
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 2152,
+        "btuH": 7343,
+        "TR": 0.61,
+        "desglose": {
+          "transmision": 1433,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 843
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 7,
+          "tempExterior": 17,
+          "radiacionSolar": 250,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "santiagoDeCuba",
+    "climate": {
+      "tempDisenoVerano": 33,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 270,
+      "nombre": "Santiago de Cuba"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "santiagoDeCuba",
+      "tempDisenoVerano": 33,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 270
+    },
+    "result": {
+      "cooling": {
+        "watts": 20360,
+        "btuH": 69469,
+        "TR": 5.79,
+        "desglose": {
+          "transmision": 1843,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1914,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1084
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 9,
+          "tempExterior": 33,
+          "radiacionSolar": 270,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1371,
+        "btuH": 4678,
+        "TR": 0.39,
+        "desglose": {
+          "transmision": 1024,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 602
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 5,
+          "tempExterior": 19,
+          "radiacionSolar": 270,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0676863202232
+  },
+  {
+    "city": "holguin",
+    "climate": {
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 265,
+      "nombre": "Holguín"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "holguin",
+      "tempDisenoVerano": 32,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 265
+    },
+    "result": {
+      "cooling": {
+        "watts": 19658,
+        "btuH": 67074,
+        "TR": 5.59,
+        "desglose": {
+          "transmision": 1638,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1654,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 964
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 8,
+          "tempExterior": 32,
+          "radiacionSolar": 265,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1371,
+        "btuH": 4678,
+        "TR": 0.39,
+        "desglose": {
+          "transmision": 1024,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 602
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 5,
+          "tempExterior": 19,
+          "radiacionSolar": 265,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0468370762098
+  },
+  {
+    "city": "guantanamo",
+    "climate": {
+      "tempDisenoVerano": 34,
+      "tempDisenoInvierno": 20,
+      "radiacionSolar": 275,
+      "nombre": "Guantánamo"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "guantanamo",
+      "tempDisenoVerano": 34,
+      "tempDisenoInvierno": 20,
+      "radiacionSolar": 275
+    },
+    "result": {
+      "cooling": {
+        "watts": 21079,
+        "btuH": 71922,
+        "TR": 5.99,
+        "desglose": {
+          "transmision": 2048,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 2187,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1205
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 10,
+          "tempExterior": 34,
+          "radiacionSolar": 275,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 981,
+        "btuH": 3348,
+        "TR": 0.28,
+        "desglose": {
+          "transmision": 819,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 482
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 4,
+          "tempExterior": 20,
+          "radiacionSolar": 275,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0885343670329
+  },
+  {
+    "city": "lasTunas",
+    "climate": {
+      "tempDisenoVerano": 33,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 260,
+      "nombre": "Las Tunas"
+    },
+    "config": {
+      "nombreProyecto": "Report - oficina",
+      "areaMurosNorte": 40,
+      "areaMurosSur": 30,
+      "areaMurosEste": 20,
+      "areaMurosOeste": 20,
+      "areaVentanasNorte": 8,
+      "areaVentanasSur": 6,
+      "areaVentanasEste": 5,
+      "areaVentanasOeste": 5,
+      "numPersonas": 10,
+      "tipoActividad": "seatedVeryLight",
+      "potenciaLuces": 800,
+      "potenciaEquipos": 1200,
+      "temperaturaInterior": 24,
+      "materialMuro": "ladrilloHueco",
+      "materialVentana": "vidrio_doble_estandar",
+      "presionAtmosferica": 101.325,
+      "humedadRelativaExterior": 50,
+      "humedadRelativaInterior": 50,
+      "alturaEdificio": 3,
+      "areaPiso": 120,
+      "shieldingClass": 3,
+      "velocidadViento": 3.5,
+      "ciudad": "lasTunas",
+      "tempDisenoVerano": 33,
+      "tempDisenoInvierno": 19,
+      "radiacionSolar": 260
+    },
+    "result": {
+      "cooling": {
+        "watts": 20360,
+        "btuH": 69469,
+        "TR": 5.79,
+        "desglose": {
+          "transmision": 1843,
+          "solar": 8827,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 1914,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 1084
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 9,
+          "tempExterior": 33,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      },
+      "heating": {
+        "watts": 1371,
+        "btuH": 4678,
+        "TR": 0.39,
+        "desglose": {
+          "transmision": 1024,
+          "solar": 3783,
+          "cargaSensiblePersonas": 750,
+          "cargaLatentePersonas": 550,
+          "cargaLatenteInfiltracion": 0,
+          "luces": 800,
+          "equipos": 1200,
+          "infiltracion": 602
+        },
+        "detalles": {
+          "uValor": 1.449,
+          "deltaT": 5,
+          "tempExterior": 19,
+          "radiacionSolar": 260,
+          "uMuro": 1.449,
+          "uVentana": 1.887
+        }
+      }
+    },
+    "infiltration_m3h": 363.0676863202232
+  }
+]
