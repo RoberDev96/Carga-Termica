@@ -8,7 +8,7 @@
     "src/web/carga-termica-frontend"
   ],
   "scripts": {
-    "dev": "pnpm -F carga-termica-frontend dev",
+    "dev": "pnpm --dir src/web/carga-termica-frontend run dev",
     "build": "pnpm -F carga-termica-frontend build",
     "lint": "pnpm -F carga-termica-frontend lint",
     "report": "npx tsx scripts/generate-report.ts",

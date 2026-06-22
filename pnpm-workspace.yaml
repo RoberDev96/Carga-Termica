@@ -1,4 +1,4 @@
 packages:
   - 'src/web/carga-termica-frontend'
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
