@@ -14,6 +14,7 @@ export function calcularUValor(resistenciaTermica: number): number {
   const result = 1 / (Rsi + resistenciaTermica + Rse)
 
   return result
+
 }
 
 export function calculateCoolingLoad(config: BuildingConfig) {
