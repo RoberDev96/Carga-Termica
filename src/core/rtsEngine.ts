@@ -122,6 +122,7 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   const Cp = 1005; // J/kgK
   const cargaInfiltracion = flujoMasico * Cp * Math.abs(deltaT);
 
+   
   const cargaLatenteInfiltracion = calcCargaLatenteInfiltracion({
     tempExterior: tempExterior,
     humedadRelativaExterior: humedadRelativaExterior || 65,

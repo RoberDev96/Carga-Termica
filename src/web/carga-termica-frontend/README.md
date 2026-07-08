@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# Carga Térmica — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto nació de una idea que se me ocurrió a raíz de mi antiguo trabajo en ingeniería mecánica. El objetivo es ayudar a los trabajadores del sector y a todo aquel que quiera automatizar el cálculo de las cargas térmicas de un local para el diseño de sistemas HVAC.
 
-Currently, two official plugins are available:
+La aplicación permite ingresar las características de un edificio (áreas, materiales, ocupación, clima, etc.) y obtiene al instante la carga térmica total de refrigeración y calefacción usando el método RTS (Radiant Time Series) basado en estándares ASHRAE.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El motor de cálculo contempla:
 
-## React Compiler
+- **Transmisión por muros y ventanas** — cálculo del coeficiente U en función de la resistencia térmica de los materiales y las resistencias superficiales (Rsi + Rse)
+- **Ganancia solar** — por orientación (N, S, E, O) con factores de sombreado ajustables, diferenciados para verano e invierno
+- **Cargas internas** — ganancia de calor por personas (según actividad ASHRAE), iluminación y equipos
+- **Infiltración de aire** — modelo LBL (Lawrence Berkeley Lab) con clase de protección (shielding class 1–5), efecto chimenea y viento
+- **Carga latente** — por diferencia de humedad absoluta entre exterior e interior (flujo másico × calor latente de vaporización)
+- **Base de datos climática** — más de 40 ciudades con temperaturas de diseño de verano e invierno y radiación solar
+- **Materiales de construcción** — catálogo propio + más de 200 materiales ASHRAE importados desde `materialsASHRAE.json`
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Primeros pasos
 
-Note: This will impact Vite dev & build performances.
+```bash
+# Clonar el repositorio
+git clone <https://github.com/RoberDev96/Carga-Termica>
+cd carga-termica
 
-## Expanding the ESLint configuration
+# Instalar dependencias (workspace root + frontend)
+pnpm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Iniciar el servidor de desarrollo
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+La aplicación estará disponible en `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Otros comandos disponibles
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Comando | Descripción |
+|---------|-------------|
+| `pnpm test:unit` | Ejecutar tests unitarios del motor de cálculo |
+| `pnpm report` | Generar informe HVAC batch para las primeras 20 ciudades |
+| `pnpm build` | Compilar la aplicación para producción |
+| `pnpm lint` | Ejecutar linter del frontend |
+
+## Tecnologías
+
+- React 19 + TypeScript 6
+- Vite 8 + Tailwind CSS 4
+- React Hook Form + Zod (validación de formularios)
+- TanStack React Query (gestión de estado de servidor)
+- Recharts (gráficos de resultados)
