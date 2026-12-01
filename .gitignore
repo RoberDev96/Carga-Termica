@@ -1,3 +1,5 @@
 node_modules/
 dist/
 src/web/carga-termica-frontend/dist/
+
+.gitignore
