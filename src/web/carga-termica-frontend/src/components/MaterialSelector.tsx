@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useMaterials } from '../hooks/useMaterials';
 
 interface MaterialSelectorProps {
@@ -18,6 +18,7 @@ export function MaterialSelector({
   disabled = false,
   materialCategory,
 }: MaterialSelectorProps) {
+  const selectorId = useId();
   const { materialesAgrupados, categoriasOrdenadas } = useMaterials();
   const categoriasPermitidas = materialCategory?.split('|').map((cat) => cat.trim()).filter(Boolean);
   const categoriasVisibles = categoriasPermitidas?.length
@@ -60,14 +61,15 @@ export function MaterialSelector({
     <div className="space-y-2">
       {/* Selector de categoría */}
       <div>
-        <label className="block text-sm font-semibold text-slate-700 mb-1">
+        <label htmlFor={`${selectorId}-category`} className="block text-sm font-semibold text-text-primary mb-1">
           Categoría de Material
         </label>
         <select
+          id={`${selectorId}-category`}
           value={categoriaSeleccionada}
           onChange={(e) => handleCategoriaChange(e.target.value)}
-          disabled={disabled}
-          className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none disabled:opacity-50"
+          disabled={disabled || categoriasVisibles.length === 0}
+          className="w-full min-h-10 rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
         >
           <option value="">Selecciona una categoría</option>
           {categoriasVisibles.map((cat) => (
@@ -81,15 +83,16 @@ export function MaterialSelector({
       {/* Selector de material específico */}
       {categoriaSeleccionada && (
         <div>
-          <label className="block text-sm font-semibold text-slate-700 mb-1">
+          <label htmlFor={`${selectorId}-choice`} className="block text-sm font-semibold text-text-primary mb-1">
             Material
           </label>
           <select
+            id={`${selectorId}-choice`}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onBlur={onBlur}
             disabled={disabled || materialesDeCategoria.length === 0}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none disabled:opacity-50"
+            className="w-full min-h-10 rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
           >
             <option value="">
               {materialesDeCategoria.length === 0
@@ -109,88 +112,88 @@ export function MaterialSelector({
 
       {/* Panel de propiedades del material seleccionado */}
       {materialSeleccionado && (
-        <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1">
+        <div className="mt-2 space-y-1 rounded-lg border border-border-subtle bg-surface-1 p-3 text-xs">
           {/* Propiedades generales */}
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <span className="text-slate-600">Resistencia térmica: </span>
-            <span className="font-mono font-medium text-slate-800">
+            <span className="text-text-muted">Resistencia térmica: </span>
+            <span className="font-mono tabular-nums font-medium text-text-primary">
               {materialSeleccionado.resistenciaTermica.toFixed(3)} m²·K/W
             </span>
           </div>
           {materialSeleccionado.densidad && (
             <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <span className="text-slate-600">Densidad: </span>
-              <span className="font-mono font-medium text-slate-800">
+              <span className="text-text-muted">Densidad: </span>
+              <span className="font-mono tabular-nums font-medium text-text-primary">
                 {materialSeleccionado.densidad} kg/m³
               </span>
             </div>
           )}
           {materialSeleccionado.conductividad && (
             <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <span className="text-slate-600">Conductividad: </span>
-              <span className="font-mono font-medium text-slate-800">
+              <span className="text-text-muted">Conductividad: </span>
+              <span className="font-mono tabular-nums font-medium text-text-primary">
                 {materialSeleccionado.conductividad.toFixed(3)} W/m·K
               </span>
             </div>
           )}
-          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 border-t border-slate-200">
-            <span className="text-slate-600">Categoría: </span>
-            <span className="font-medium text-slate-800">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border-subtle pt-1">
+            <span className="text-text-muted">Categoría: </span>
+            <span className="font-medium text-text-primary">
               {materialSeleccionado.categoria}
             </span>
           </div>
 
           {/* Propiedades específicas de vidrio */}
           {esVidrio && (
-            <div className="mt-2 p-2 bg-blue-50 rounded-lg border border-blue-200">
-              <div className="font-medium text-blue-700 text-xs mb-1">
+            <div className="mt-2 rounded-lg border border-info/30 bg-info/10 p-2">
+              <div className="mb-1 text-xs font-medium text-info">
                 🔍 Propiedades del vidrio:
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                 {materialSeleccionado.propiedades?.uValor && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">U-valor:</span>
-                    <span className="font-mono font-medium text-slate-800">
+                    <span className="text-text-muted">U-valor:</span>
+                    <span className="font-mono tabular-nums font-medium text-text-primary">
                       {materialSeleccionado.propiedades.uValor} W/m²K
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.shgc !== undefined && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">SHGC:</span>
-                    <span className="font-mono font-medium text-slate-800">
+                    <span className="text-text-muted">SHGC:</span>
+                    <span className="font-mono tabular-nums font-medium text-text-primary">
                       {materialSeleccionado.propiedades.shgc}
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.vt !== undefined && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">VT:</span>
-                    <span className="font-mono font-medium text-slate-800">
+                    <span className="text-text-muted">VT:</span>
+                    <span className="font-mono tabular-nums font-medium text-text-primary">
                       {materialSeleccionado.propiedades.vt}
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.tipo && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Tipo:</span>
-                    <span className="font-medium text-slate-800 capitalize">
+                    <span className="text-text-muted">Tipo:</span>
+                    <span className="font-medium text-text-primary capitalize">
                       {materialSeleccionado.propiedades.tipo}
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.gas && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Gas:</span>
-                    <span className="font-medium text-slate-800 capitalize">
+                    <span className="text-text-muted">Gas:</span>
+                    <span className="font-medium text-text-primary capitalize">
                       {materialSeleccionado.propiedades.gas}
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.lowE !== undefined && (
                   <div className="flex justify-between col-span-2">
-                    <span className="text-slate-600">Low-E:</span>
-                    <span className="font-medium text-emerald-600">
+                    <span className="text-text-muted">Low-E:</span>
+                    <span className="font-medium text-success">
                       {materialSeleccionado.propiedades.lowE ? '✅ Sí' : '❌ No'}
                     </span>
                   </div>
@@ -198,8 +201,8 @@ export function MaterialSelector({
                 {materialSeleccionado.propiedades?.coating &&
                   materialSeleccionado.propiedades.coating !== 'none' && (
                     <div className="flex justify-between col-span-2">
-                      <span className="text-slate-600">Recubrimiento:</span>
-                      <span className="font-medium text-slate-800 capitalize">
+                      <span className="text-text-muted">Recubrimiento:</span>
+                      <span className="font-medium text-text-primary capitalize">
                         {materialSeleccionado.propiedades.coating}
                       </span>
                     </div>
@@ -207,16 +210,16 @@ export function MaterialSelector({
                 {materialSeleccionado.propiedades?.seguridad &&
                   materialSeleccionado.propiedades.seguridad !== 'none' && (
                     <div className="flex justify-between col-span-2">
-                      <span className="text-slate-600">Seguridad:</span>
-                      <span className="font-medium text-slate-800 capitalize">
+                      <span className="text-text-muted">Seguridad:</span>
+                      <span className="font-medium text-text-primary capitalize">
                         {materialSeleccionado.propiedades.seguridad}
                       </span>
                     </div>
                   )}
                 {materialSeleccionado.propiedades?.altaGanancia && (
                   <div className="flex justify-between col-span-2">
-                    <span className="text-slate-600">Alta ganancia solar:</span>
-                    <span className="font-medium text-amber-600">✅ Sí</span>
+                    <span className="text-text-muted">Alta ganancia solar:</span>
+                    <span className="font-medium text-warning">✅ Sí</span>
                   </div>
                 )}
               </div>
@@ -226,7 +229,7 @@ export function MaterialSelector({
       )}
 
       {error && (
-        <span className="mt-1 flex items-center gap-1 text-sm text-red-600">
+        <span className="mt-1 flex items-center gap-1 text-sm text-danger">
           ⚠️ {error}
         </span>
       )}

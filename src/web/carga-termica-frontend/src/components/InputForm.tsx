@@ -30,7 +30,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
     enabled: !!selectedCoords,
   });
 
-  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm<FormData>({
+  const { register, handleSubmit, setValue, control, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       areaMurosNorte: 40,
@@ -161,20 +161,21 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
   }, [climateData, setValue]);
 
   return (
-    <form className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md" onSubmit={handleSubmit(onSubmit)}>
+    <form className="space-y-4 rounded-xl border border-border-subtle bg-surface-0 p-6 shadow-sm transition-[box-shadow] duration-(--duration-default) hover:shadow-md motion-reduce:transition-none" onSubmit={handleSubmit(onSubmit)}>
 
-      <label className="block text-sm font-semibold text-slate-700">Nombre del Proyecto</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="text" {...register("nombreProyecto")} />
+      <label htmlFor="project-name" className="block text-sm font-semibold text-text-primary">Nombre del Proyecto</label>
+      <input id="project-name" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent px-3 py-2 text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" type="text" {...register("nombreProyecto")} />
 
       {/* País */}
       <div>
-        <label className="block text-sm font-medium">País</label>
+        <label htmlFor="country" className="block text-sm font-medium text-text-primary">País</label>
         <input type="hidden" {...register("pais")} />
         <select
+          id="country"
           value={selectedCountry}
           onChange={onCountryChange}
           disabled={loadingCountries}
-          className="w-full border rounded p-2"
+          className="w-full rounded-md border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent p-2 text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
         >
           <option value="">Selecciona un país</option>
           {countries.map((country) => (
@@ -183,18 +184,19 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
             </option>
           ))}
         </select>
-        {errors.pais && <span className="text-red-600 text-sm">{errors.pais.message}</span>}
+        {errors.pais && <span className="text-danger text-sm">{errors.pais.message}</span>}
       </div>
 
       {/* Ciudad (solo si hay país seleccionado) */}
       {selectedCountry && (
         <div>
-          <label className="block text-sm font-medium">Ciudad</label>
+          <label htmlFor="city" className="block text-sm font-medium text-text-primary">Ciudad</label>
           <input type="hidden" {...register("ciudad")} />
           <select
+            id="city"
             onChange={onCityChange}
             disabled={loadingCities}
-            className="w-full border rounded p-2"
+            className="w-full rounded-md border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent p-2 text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
             value={selectedCity?.name || ""}
           >
             <option value="">Selecciona una ciudad</option>
@@ -204,54 +206,52 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
               </option>
             ))}
           </select>
-          {errors.ciudad && <span className="text-red-600 text-sm">{errors.ciudad.message}</span>}
+          {errors.ciudad && <span className="text-danger text-sm">{errors.ciudad.message}</span>}
         </div>
       )}
 
       {/* Indicador de carga climática */}
       {selectedCoords && isLoadingClimate && (
-        <div className="text-sm text-sky-600 mt-1 flex items-center gap-2">
-          <div className="w-4 h-4 border-2 border-sky-600 border-t-transparent rounded-full animate-spin"></div>
+        <div role="status" className="mt-1 flex items-center gap-2 text-sm text-info">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-info border-t-transparent motion-reduce:animate-none"></div>
           Obteniendo datos climáticos de NASA...
         </div>
       )}
 
       {/* Error al obtener datos climáticos */}
       {isClimateError && (
-        <div className="text-sm text-red-600 mt-1">
+        <div role="alert" className="mt-1 text-sm text-danger">
           ⚠️ No se pudieron obtener datos climáticos. Se usarán valores estándar.
         </div>
       )}
 
       {/* Áreas de Muros */}
       <div className="space-y-2">
-        <label className="block text-sm font-semibold text-slate-700">🧱 Áreas de Muros</label>
+        <label className="block text-sm font-semibold text-text-primary">🧱 Áreas de Muros</label>
         <SurfaceSummary
           label="Muros"
           values={wallValues}
           unit="m²"
           icon="🧱"
-          color="text-sky-600"
           onClick={() => setIsWallModalOpen(true)}
         />
         {errors.areaMurosNorte && (
-          <span className="text-sm text-red-600">⚠️ {errors.areaMurosNorte.message}</span>
+          <span className="text-sm text-danger">⚠️ {errors.areaMurosNorte.message}</span>
         )}
       </div>
 
       {/* Áreas de Ventanas */}
       <div className="space-y-2">
-        <label className="block text-sm font-semibold text-slate-700">🪟 Áreas de Ventanas</label>
+        <label className="block text-sm font-semibold text-text-primary">🪟 Áreas de Ventanas</label>
         <SurfaceSummary
           label="Ventanas"
           values={windowValues}
           unit="m²"
           icon="🪟"
-          color="text-blue-600"
           onClick={() => setIsWindowModalOpen(true)}
         />
         {errors.areaVentanasNorte && (
-          <span className="text-sm text-red-600">⚠️ {errors.areaVentanasNorte.message}</span>
+          <span className="text-sm text-danger">⚠️ {errors.areaVentanasNorte.message}</span>
         )}
       </div>
 
@@ -268,7 +268,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
             initialMaterial={selectedWallMaterial || 'ladrilloHueco'}
             unit="m²"
             icon="🧱"
-            color="text-sky-600"
+            color="text-accent"
             materialLabel="Material de Muros"
             materialCategory="Mampostería|Hormigones|Aislamientos|Maderas" />
         )
@@ -286,7 +286,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
             initialMaterial={selectedWindowMaterial || 'vidrio_soda_cal'}
             unit="m²"
             icon="🪟"
-            color="text-blue-600"
+            color="text-accent"
             materialLabel="Tipo de Vidrio"
             materialCategory="Vidrios" // Filtrar solo vidrios
           />
@@ -294,23 +294,25 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       }
       {/* Infiltracion */}
       {/*  Después de los campos de áreas, agregar: */}
-      <h3 className="font-semibold text-slate-700 mt-4">Datos del Edificio para Infiltración</h3>
+      <h3 className="mt-4 font-semibold text-text-primary">Datos del Edificio para Infiltración</h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-semibold text-slate-700">Altura del Edificio (m)</label>
+            <label htmlFor="building-height" className="block text-sm font-semibold text-text-primary">Altura del Edificio (m)</label>
           <input
+              id="building-height"
             type="number"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2"
+              className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
             {...register("alturaEdificio", { valueAsNumber: true })}
             placeholder="Ej: 10"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-slate-700">Área del Piso (m²)</label>
+            <label htmlFor="floor-area" className="block text-sm font-semibold text-text-primary">Área del Piso (m²)</label>
           <input
+              id="floor-area"
             type="number"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2"
+              className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
             {...register("areaPiso", { valueAsNumber: true })}
             placeholder="Ej: 500"
           />
@@ -318,15 +320,15 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-slate-700">Clase de Protección</label>
-        <select className="w-full rounded-lg border border-slate-200 px-3 py-2" {...register("shieldingClass", { valueAsNumber: true })}>
+        <label htmlFor="shielding-class" className="block text-sm font-semibold text-text-primary">Clase de Protección</label>
+        <select id="shielding-class" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" {...register("shieldingClass", { valueAsNumber: true })}>
           <option value="1">Muy protegido (urbano denso)</option>
           <option value="2">Protegido (urbano)</option>
           <option value="3">Semiprotegido (suburbano)</option>
           <option value="4">Poco protegido (rural)</option>
           <option value="5">Sin protección (costa, campo)</option>
         </select>
-        <small className="text-xs text-slate-500">
+        <small className="text-xs text-text-muted">
           ⚠️ Clasificación según ASHRAE. Zonas costeras (ej: Varadero, La Habana) → selecciona 5
         </small>
       </div>
@@ -334,13 +336,13 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
 
 
       {/* Carga por personas */}
-      <label className="block text-sm font-semibold text-slate-700">Numero de Personas</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("numPersonas", { valueAsNumber: true })} />
-      {errors.numPersonas && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.numPersonas.message}</span>}
+      <label htmlFor="people-count" className="block text-sm font-semibold text-text-primary">Numero de Personas</label>
+      <input id="people-count" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" type="number" {...register("numPersonas", { valueAsNumber: true })} />
+      {errors.numPersonas && <span className='mt-1 flex items-center gap-1 text-sm text-danger'>⚠️ {errors.numPersonas.message}</span>}
 
       <div>
-        <label className="block text-sm font-semibold text-slate-700">Tipo de Actividad</label>
-        <select className="w-full rounded-lg border border-slate-200 px-3 py-2" {...register("tipoActividad")}>
+        <label htmlFor="activity-type" className="block text-sm font-semibold text-text-primary">Tipo de Actividad</label>
+        <select id="activity-type" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" {...register("tipoActividad")}>
           {Object.entries(actividadesDB).map(([key, value]) => (
             <option key={key} value={key}>
               {value.nombre}
@@ -350,34 +352,35 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       </div>
 
       {/* Iluminacion */}
-      <label className="block text-sm font-semibold text-slate-700">Potencia de iluminacion (Watts)</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("potenciaLuces", { valueAsNumber: true })} />
-      {errors.potenciaLuces && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.potenciaLuces.message}</span>}
+      <label htmlFor="lighting-power" className="block text-sm font-semibold text-text-primary">Potencia de iluminación (W)</label>
+      <input id="lighting-power" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" type="number" {...register("potenciaLuces", { valueAsNumber: true })} />
+      {errors.potenciaLuces && <span className='mt-1 flex items-center gap-1 text-sm text-danger'>⚠️ {errors.potenciaLuces.message}</span>}
 
-      <label className="block text-sm font-semibold text-slate-700">Potencia de equipos (watts)</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("potenciaEquipos", { valueAsNumber: true })} />
-      {errors.potenciaEquipos && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.potenciaEquipos.message}</span>}
+      <label htmlFor="equipment-power" className="block text-sm font-semibold text-text-primary">Potencia de equipos (W)</label>
+      <input id="equipment-power" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" type="number" {...register("potenciaEquipos", { valueAsNumber: true })} />
+      {errors.potenciaEquipos && <span className='mt-1 flex items-center gap-1 text-sm text-danger'>⚠️ {errors.potenciaEquipos.message}</span>}
 
-      <label className="block text-sm font-semibold text-slate-700">Temperatura interior</label>
-      <input className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-800 transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500 focus:outline-none" type="number" {...register("temperaturaInterior", { valueAsNumber: true })} />
-      {errors.temperaturaInterior && <span className='mt-1 flex items-center gap-1 text-sm text-red-600'>⚠️ {errors.temperaturaInterior.message}</span>}
+      <label htmlFor="indoor-temperature" className="block text-sm font-semibold text-text-primary">Temperatura interior (°C)</label>
+      <input id="indoor-temperature" className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none" type="number" {...register("temperaturaInterior", { valueAsNumber: true })} />
+      {errors.temperaturaInterior && <span className='mt-1 flex items-center gap-1 text-sm text-danger'>⚠️ {errors.temperaturaInterior.message}</span>}
 
       {/* Humedad Interior */}
       <div>
-        <label className="block text-sm font-semibold text-slate-700">
+        <label htmlFor="indoor-humidity" className="block text-sm font-semibold text-text-primary">
           Humedad Relativa Interior (%)
         </label>
         <input
+            id="indoor-humidity"
           type="number"
-          className="w-full rounded-lg border border-slate-200 px-3 py-2"
+            className="w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text-primary transition-colors duration-(--duration-default) focus-visible:outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:bg-surface-1 disabled:opacity-50 motion-reduce:transition-none"
           {...register("humedadRelativaInterior", { valueAsNumber: true })}
           placeholder="50% (recomendado)"
         />
-        <small className="text-xs text-slate-500">ASHRAE recomienda 50-60% para confort</small>
+        <small className="text-xs text-text-muted">ASHRAE recomienda 50-60% para confort</small>
       </div>
 
 
-      <button className="mt-6 w-full rounded-lg bg-linear-to-r from-sky-600 to-sky-700 py-3 font-bold text-white shadow-md transition-all hover:from-sky-700 hover:to-sky-800 hover:shadow-lg" type='submit'>✅ Calcular</button>
+      <button disabled={isSubmitting || isLoadingClimate} className="mt-6 flex min-h-11 w-full items-center justify-center rounded-lg bg-accent py-3 font-bold text-accent-foreground shadow-sm transition-[color,background-color,box-shadow,transform] duration-(--duration-default) hover:bg-accent/90 hover:shadow-md active:scale-[0.98] active:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-interactive disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none" type='submit'>{isSubmitting ? 'Calculando…' : isLoadingClimate ? 'Cargando clima…' : 'Calcular'}</button>
     </form >
   )
 }

@@ -24,7 +24,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
 
-      <main className="mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 bg-slate-50 p-3 md:grid-cols-[minmax(320px,440px)_minmax(0,1fr)] md:gap-4 md:p-6 lg:gap-6">
+      <main className="mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 bg-surface-1 p-3 md:grid-cols-[minmax(320px,440px)_minmax(0,1fr)] md:gap-4 md:p-6 lg:gap-6">
         <InputForm onSubmit={handleCalculate} />
 
         <div className="min-w-0">

@@ -1,0 +1,2 @@
+npm notice run carga-termica@1.0.0 npx
+npm notice run 'unslop-mcp' audit src/web/carga-termica-frontend --json

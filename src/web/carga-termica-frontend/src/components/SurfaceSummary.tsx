@@ -3,7 +3,6 @@ interface SurfaceSummaryProps {
   values: { norte: number; sur: number; este: number; oeste: number };
   unit: string;
   icon: string;
-  color: string;
   onClick: () => void;
 }
 
@@ -12,50 +11,51 @@ export function SurfaceSummary({
   values,
   unit,
   icon,
-  color,
   onClick,
 }: SurfaceSummaryProps) {
   const total = values.norte + values.sur + values.este + values.oeste;
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={`Editar áreas de ${label.toLowerCase()}`}
       onClick={onClick}
-      className="cursor-pointer p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-sky-300 hover:bg-slate-100 transition-all"
+      className="w-full cursor-pointer rounded-lg border border-border-subtle bg-surface-1 p-4 text-left text-text-primary transition-[color,background-color,border-color,box-shadow,transform] duration-[--duration-default] hover:border-accent hover:bg-interactive active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus motion-reduce:transition-none"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xl">{icon}</span>
-          <span className="font-medium text-slate-700">{label}</span>
+          <span className="font-medium text-text-primary">{label}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`font-bold ${color}`}>
+          <span className="font-bold tabular-nums text-accent">
             {total} {unit}
           </span>
-          <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </div>
       </div>
 
       {/* Mini desglose de orientaciones */}
-      <div className="mt-2 grid grid-cols-4 gap-1 text-xs text-slate-500">
+      <div className="mt-2 grid grid-cols-4 gap-1 text-xs text-text-muted">
         <div>
-          <span className="block text-slate-400">N</span>
-          <span className="font-mono">{values.norte}</span>
+          <span className="block text-text-muted">N</span>
+          <span className="font-mono tabular-nums">{values.norte}</span>
         </div>
         <div>
-          <span className="block text-slate-400">S</span>
-          <span className="font-mono">{values.sur}</span>
+          <span className="block text-text-muted">S</span>
+          <span className="font-mono tabular-nums">{values.sur}</span>
         </div>
         <div>
-          <span className="block text-slate-400">E</span>
-          <span className="font-mono">{values.este}</span>
+          <span className="block text-text-muted">E</span>
+          <span className="font-mono tabular-nums">{values.este}</span>
         </div>
         <div>
-          <span className="block text-slate-400">O</span>
-          <span className="font-mono">{values.oeste}</span>
+          <span className="block text-text-muted">O</span>
+          <span className="font-mono tabular-nums">{values.oeste}</span>
         </div>
       </div>
-    </div>
+    </button>
   );
 }

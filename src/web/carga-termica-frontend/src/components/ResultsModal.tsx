@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import type { calculateLoads } from "../../../../core/rtsEngine";
 import ResultSummary from './ResultSummary';
 import { DesgloseChart } from './DesgloseChart';
@@ -20,6 +21,20 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
   const totalWatts = active === 'cooling' ? results.cooling.watts : results.heating.watts;
   const totalBtu = active === 'cooling' ? results.cooling.btuH : results.heating.btuH;
   const totalTR = active === 'cooling' ? results.cooling.TR : results.heating.TR;
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const next = event.key === 'Home'
+      ? 'cooling'
+      : event.key === 'End'
+        ? 'heating'
+        : event.key === 'ArrowRight'
+          ? 'heating'
+          : 'cooling';
+    setActive(next);
+    requestAnimationFrame(() => document.getElementById(`results-tab-${next}`)?.focus());
+  };
 
   const data = active === 'cooling' ? (() => {
     const transmision = results.cooling.desglose.transmision;
@@ -51,20 +66,19 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
             <div className="text-sm text-slate-500">Resumen técnico</div>
           </div>
           <div className="flex items-center gap-3">
-            <button className="px-3 py-1 rounded-md bg-slate-100 text-slate-700">📄 Exportar PDF</button>
-            <button onClick={onClose} className="px-3 py-1 rounded-md bg-transparent text-slate-700">✕</button>
+            <button type="button" aria-label="Cerrar resultados" onClick={onClose} className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-(--duration-default) hover:bg-interactive active:scale-[0.98] active:bg-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none">✕</button>
           </div>
         </div>
 
         <div className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           <ResultSummary watts={totalWatts} btuH={totalBtu} TR={totalTR} />
 
-          <div className="flex items-center gap-3">
-            <button onClick={() => setActive('cooling')} className={`px-3 py-1 rounded-md text-sm font-medium ${active==='cooling' ? 'bg-blue-600 text-white' : 'text-slate-700 bg-transparent'}`}>❄️ Enfriamiento</button>
-            <button onClick={() => setActive('heating')} className={`px-3 py-1 rounded-md text-sm font-medium ${active==='heating' ? 'bg-orange-500 text-white' : 'text-slate-700 bg-transparent'}`}>🔥 Calefacción</button>
+          <div role="tablist" aria-label="Modo de cálculo" onKeyDown={handleTabKeyDown} className="flex items-center gap-2">
+            <button id="results-tab-cooling" type="button" role="tab" aria-selected={active === 'cooling'} aria-controls="results-panel" tabIndex={active === 'cooling' ? 0 : -1} onClick={() => setActive('cooling')} className={`flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors duration-(--duration-default) active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none ${active === 'cooling' ? 'bg-accent text-accent-foreground' : 'bg-transparent text-text-primary hover:bg-interactive active:bg-interactive'}`}>❄️ Enfriamiento</button>
+            <button id="results-tab-heating" type="button" role="tab" aria-selected={active === 'heating'} aria-controls="results-panel" tabIndex={active === 'heating' ? 0 : -1} onClick={() => setActive('heating')} className={`flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors duration-(--duration-default) active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none ${active === 'heating' ? 'bg-accent text-accent-foreground' : 'bg-transparent text-text-primary hover:bg-interactive active:bg-interactive'}`}>🔥 Calefacción</button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="results-panel" role="tabpanel" aria-labelledby={`results-tab-${active}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-lg border border-slate-100 bg-slate-50">
               <h4 className="text-sm font-semibold text-slate-700 mb-2">Desglose</h4>
               <div className="space-y-2 text-sm text-slate-600">
