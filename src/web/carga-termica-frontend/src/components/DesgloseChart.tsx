@@ -45,15 +45,15 @@ interface ChartTooltipProps {
   absTotal: number;
 }
 
-// Colores para cada categoría
+// Colores categóricos para cada serie; se conservan diferenciados en ambos temas.
 const COLORS = {
-  transmision: '#3b82f6', 
-  solar: '#f59e0b', 
-  personas: '#10b981',
-  luces: '#8b5cf6', 
-  equipos: '#ef4444',
-  infiltracion: '#06b6d4',
-  factorSeguridad: '#64748b',
+  transmision: 'var(--color-chart-1)',
+  solar: 'var(--color-chart-2)',
+  personas: 'var(--color-chart-3)',
+  luces: 'var(--color-chart-4)',
+  equipos: 'var(--color-chart-5)',
+  infiltracion: 'var(--color-chart-6)',
+  factorSeguridad: 'var(--color-chart-7)',
 };
 
 // Orden de las barras (de mayor a menor en el gráfico)
@@ -82,12 +82,12 @@ function ChartTooltip({ active, payload, label, unidad, absTotal }: ChartTooltip
     const magnitude = Math.abs(signedValue);
     const percentage = absTotal > 0 ? ((magnitude / absTotal) * 100).toFixed(1) : 0;
     return (
-      <div className="bg-white p-3 rounded-lg shadow-lg border border-slate-200 text-sm">
-        <p className="font-semibold text-slate-800">{label}</p>
-        <p className={signedValue < 0 ? 'text-emerald-700' : 'text-slate-600'}>
+      <div className="rounded-lg border border-border-subtle bg-surface-0 p-3 text-sm shadow-lg">
+        <p className="font-semibold text-text-primary">{label}</p>
+        <p className={`font-mono tabular-nums ${signedValue < 0 ? 'text-success' : 'text-text-muted'}`}>
           {formatChartValue(signedValue, unidad)}
         </p>
-        <p className="text-slate-400 text-xs">{percentage}% de la magnitud</p>
+        <p className="text-xs tabular-nums text-text-muted">{percentage}% de la magnitud</p>
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
       name: chartLabels[key] || key,
       value: value,
       key: key,
-      color: COLORS[key as keyof typeof COLORS] || '#64748b',
+      color: COLORS[key as keyof typeof COLORS] || 'var(--color-chart-7)',
     }))
     .sort((a, b) => {
       // Ordenar según ORDER
@@ -132,32 +132,32 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
   const absTotal = barData.reduce((sum, item) => sum + Math.abs(item.value), 0);
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+    <div className="rounded-xl border border-border-subtle bg-surface-0 p-4 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-bold text-slate-800">{title}</h3>
-          <p className="text-sm text-slate-500">
-            Total: <span className="font-bold text-slate-700">{formatChartValue(total, unidad)}</span>
+          <h3 className="text-lg font-bold text-text-primary">{title}</h3>
+          <p className="text-sm text-text-muted">
+            Total: <span className="font-mono font-bold tabular-nums text-text-primary">{formatChartValue(total, unidad)}</span>
           </p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setChartType('bar')}
-            className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+            className={`min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
               chartType === 'bar'
-                ? 'bg-sky-100 text-sky-700 font-medium'
-                : 'text-slate-500 hover:bg-slate-100'
+                ? 'bg-interactive text-text-primary font-medium'
+                : 'text-text-muted hover:bg-surface-1'
             }`}
           >
             📊 Barras
           </button>
           <button
             onClick={() => setChartType('pie')}
-            className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+            className={`min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
               chartType === 'pie'
-                ? 'bg-sky-100 text-sky-700 font-medium'
-                : 'text-slate-500 hover:bg-slate-100'
+                ? 'bg-interactive text-text-primary font-medium'
+                : 'text-text-muted hover:bg-surface-1'
             }`}
           >
             🥧 Torta
@@ -173,16 +173,16 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
             layout="vertical"
             margin={{ top: 10, right: 20, left: 80, bottom: 10 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-subtle)" horizontal={false} />
             <XAxis
               type="number"
               tickFormatter={(value) => `${value.toLocaleString()}`}
-              tick={{ fontSize: 11, fill: '#64748b' }}
+              tick={<text fontSize={11} fill="var(--color-text-muted)" fontFamily="var(--font-mono)" style={{ fontVariantNumeric: 'tabular-nums' }} />}
             />
             <YAxis
               type="category"
               dataKey="name"
-              tick={{ fontSize: 12, fill: '#1e293b' }}
+              tick={{ fontSize: 12, fill: 'var(--color-text-primary)' }}
               width={120}
             />
             <Tooltip content={<ChartTooltip unidad={unidad} absTotal={absTotal} />} />
@@ -211,7 +211,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
               animationEasing="ease-out"
             >
               {pieData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} stroke="white" strokeWidth={2} />
+                <Cell key={`cell-${index}`} fill={entry.color} stroke="var(--color-surface-0)" strokeWidth={2} />
               ))}
             </Pie>
             <Tooltip content={<ChartTooltip unidad={unidad} absTotal={absTotal} />} />
@@ -229,7 +229,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
 
       {/* Resumen de porcentajes en vista de barras */}
       {chartType === 'bar' && (
-        <div className="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-500">
+        <div className="mt-3 grid grid-cols-3 gap-2 text-xs text-text-muted">
           {barData.map((item) => {
             const percentage = absTotal > 0 ? ((Math.abs(item.value) / absTotal) * 100).toFixed(1) : 0;
             return (
@@ -238,7 +238,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
                   className="w-2 h-2 rounded-full shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
-                <span>{percentage}% {item.name}</span>
+                <span className="tabular-nums"><span className="font-mono">{percentage}%</span> {item.name}</span>
               </div>
             );
           })}

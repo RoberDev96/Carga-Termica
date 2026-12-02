@@ -20,6 +20,14 @@
   --color-warning: #8a5a00;
   --color-danger: #d92d20;
   --color-info: #0068d6;
+  /* Paleta categórica para gráficos; extensión local del preset Vercel Monochrome. */
+  --color-chart-1: #0068d6;
+  --color-chart-2: #007a3d;
+  --color-chart-3: #8a5a00;
+  --color-chart-4: #d92d20;
+  --color-chart-5: #6b4eff;
+  --color-chart-6: #007c91;
+  --color-chart-7: #666666;
   --font-display: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
   --font-body: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: Geist Mono, SFMono-Regular, Consolas, monospace;
@@ -79,6 +87,14 @@
   --warning: #8a5a00;
   --danger: #d92d20;
   --info: #0068d6;
+  /* Paleta categórica para gráficos; extensión local del preset Vercel Monochrome. */
+  --color-chart-1: #0068d6;
+  --color-chart-2: #007a3d;
+  --color-chart-3: #8a5a00;
+  --color-chart-4: #d92d20;
+  --color-chart-5: #6b4eff;
+  --color-chart-6: #007c91;
+  --color-chart-7: #666666;
   --font-display: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
   --font-body: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: Geist Mono, SFMono-Regular, Consolas, monospace;
@@ -159,4 +175,11 @@
   --color-danger: #ff6b62;
   --info: #52a8ff;
   --color-info: #52a8ff;
+  --color-chart-1: #52a8ff;
+  --color-chart-2: #45d483;
+  --color-chart-3: #f5c451;
+  --color-chart-4: #ff6b62;
+  --color-chart-5: #b4a1ff;
+  --color-chart-6: #55d6e8;
+  --color-chart-7: #a1a1a1;
 }

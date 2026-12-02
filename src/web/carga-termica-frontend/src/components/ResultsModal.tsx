@@ -101,11 +101,11 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <button type="button" aria-label="Cerrar modal" onClick={onClose} className="absolute inset-0 bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" />
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="results-modal-title" tabIndex={-1} onKeyDown={handleDialogKeyDown} className="relative z-10 w-full max-w-4xl mx-4 bg-white rounded-2xl shadow-lg overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="results-modal-title" tabIndex={-1} onKeyDown={handleDialogKeyDown} className="relative z-10 w-full max-w-4xl mx-4 rounded-2xl bg-surface-elevated shadow-lg overflow-hidden">
+        <div className="flex items-center justify-between border-b border-border-subtle bg-surface-0 px-6 py-4">
           <div className="flex items-center gap-3">
-            <h3 id="results-modal-title" className="text-lg font-semibold text-slate-900">Resultados</h3>
-            <div className="text-sm text-slate-500">Resumen técnico</div>
+            <h3 id="results-modal-title" className="text-lg font-semibold text-text-primary">Resultados</h3>
+            <div className="text-sm text-text-muted">Resumen técnico</div>
           </div>
           <div className="flex items-center gap-3">
             <button type="button" aria-label="Cerrar resultados" onClick={onClose} className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-(--duration-default) hover:bg-interactive active:scale-[0.98] active:bg-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none">✕</button>
@@ -113,7 +113,7 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
         </div>
 
         <div className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-          <ResultSummary watts={totalWatts} btuH={totalBtu} TR={totalTR} />
+          <ResultSummary watts={totalWatts} btuH={totalBtu} TR={totalTR} mode={active} />
 
           <div role="tablist" aria-label="Modo de cálculo" onKeyDown={handleTabKeyDown} className="flex items-center gap-2">
             <button id="results-tab-cooling" type="button" role="tab" aria-selected={active === 'cooling'} aria-controls="results-panel" tabIndex={active === 'cooling' ? 0 : -1} onClick={() => setActive('cooling')} className={`flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors duration-(--duration-default) active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:transform-none ${active === 'cooling' ? 'bg-accent text-accent-foreground' : 'bg-transparent text-text-primary hover:bg-interactive active:bg-interactive'}`}>❄️ Enfriamiento</button>
@@ -121,20 +121,20 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
           </div>
 
           <div id="results-panel" role="tabpanel" aria-labelledby={`results-tab-${active}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-lg border border-slate-100 bg-slate-50">
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">Desglose</h4>
-              <div className="space-y-2 text-sm text-slate-600">
-                <div className="flex justify-between"><span>Transmisión</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.transmision)} W</span></div>
-                <div className="flex justify-between"><span>Solar</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.solar)} W</span></div>
-                <div className="flex justify-between"><span>Personas</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.personas)} W</span></div>
-                <div className="flex justify-between"><span>Iluminación</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.luces)} W</span></div>
-                <div className="flex justify-between"><span>Equipos</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.equipos)} W</span></div>
-                <div className="flex justify-between"><span>Infiltración</span><span className="mono-fira font-semibold text-slate-800">{formatNumber(data.infiltracion)} W</span></div>
+            <div className="rounded-lg border border-border-subtle bg-surface-1 p-4">
+              <h4 className="mb-2 text-sm font-semibold text-text-primary">Desglose</h4>
+              <div className="space-y-2 text-sm text-text-muted">
+                <div className="flex justify-between"><span>Transmisión</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.transmision)} W</span></div>
+                <div className="flex justify-between"><span>Solar</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.solar)} W</span></div>
+                <div className="flex justify-between"><span>Personas</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.personas)} W</span></div>
+                <div className="flex justify-between"><span>Iluminación</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.luces)} W</span></div>
+                <div className="flex justify-between"><span>Equipos</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.equipos)} W</span></div>
+                <div className="flex justify-between"><span>Infiltración</span><span className="font-mono tabular-nums font-semibold text-text-primary">{formatNumber(data.infiltracion)} W</span></div>
               </div>
             </div>
 
-            <div className="p-4 rounded-lg border border-slate-100 bg-white">
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">Visualización</h4>
+            <div className="rounded-lg border border-border-subtle bg-surface-0 p-4">
+              <h4 className="mb-2 text-sm font-semibold text-text-primary">Visualización</h4>
               <div>
                 <DesgloseChart data={data} title={active==='cooling' ? 'Enfriamiento' : 'Calefacción'} type={active==='cooling' ? 'cooling' : 'heating'} unidad={'W'} />
               </div>
