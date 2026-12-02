@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { calculateLoads } from "../../../../core/rtsEngine";
 import ResultSummary from './ResultSummary';
 import { DesgloseChart } from './DesgloseChart';
@@ -11,6 +11,48 @@ interface ResultsModalProps {
 
 export default function ResultsModal({ results, onClose }: ResultsModalProps) {
   const [active, setActive] = useState<'cooling' | 'heating'>('cooling');
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    const initialFocus = dialog?.querySelector<HTMLElement>('[aria-label="Cerrar resultados"]');
+    initialFocus?.focus();
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [onClose]);
+
+  const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+
+    const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusableElements?.length) {
+      event.preventDefault();
+      dialogRef.current?.focus();
+      return;
+    }
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    if (event.shiftKey && (document.activeElement === firstElement || !dialogRef.current?.contains(document.activeElement))) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && (document.activeElement === lastElement || !dialogRef.current?.contains(document.activeElement))) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
 
   const formatNumber = (value: number) =>
     value.toLocaleString(undefined, {
@@ -22,7 +64,7 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
   const totalBtu = active === 'cooling' ? results.cooling.btuH : results.heating.btuH;
   const totalTR = active === 'cooling' ? results.cooling.TR : results.heating.TR;
 
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
     event.preventDefault();
     const next = event.key === 'Home'
@@ -58,11 +100,11 @@ export default function ResultsModal({ results, onClose }: ResultsModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-4xl mx-4 bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <button type="button" aria-label="Cerrar modal" onClick={onClose} className="absolute inset-0 bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" />
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="results-modal-title" tabIndex={-1} onKeyDown={handleDialogKeyDown} className="relative z-10 w-full max-w-4xl mx-4 bg-white rounded-2xl shadow-lg overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white">
           <div className="flex items-center gap-3">
-            <h3 className="text-lg font-semibold text-slate-900">Resultados</h3>
+            <h3 id="results-modal-title" className="text-lg font-semibold text-slate-900">Resultados</h3>
             <div className="text-sm text-slate-500">Resumen técnico</div>
           </div>
           <div className="flex items-center gap-3">
