@@ -131,6 +131,15 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
   const total = barData.reduce((sum, item) => sum + item.value, 0);
   const absTotal = barData.reduce((sum, item) => sum + Math.abs(item.value), 0);
 
+  if (barData.length === 0) {
+    return (
+      <section className="rounded-xl border border-border-subtle bg-surface-0 p-6 text-sm text-text-muted" aria-live="polite">
+        <h3 className="font-semibold text-text-primary">{title}</h3>
+        <p className="mt-2">No hay datos para mostrar.</p>
+      </section>
+    );
+  }
+
   return (
     <div className="rounded-xl border border-border-subtle bg-surface-0 p-4 shadow-sm">
       {/* Header */}
@@ -144,7 +153,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
         <div className="flex gap-2">
           <button
             onClick={() => setChartType('bar')}
-            className={`min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`no-print min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
               chartType === 'bar'
                 ? 'bg-interactive text-text-primary font-medium'
                 : 'text-text-muted hover:bg-surface-1'
@@ -154,7 +163,7 @@ export function DesgloseChart({ data, title, type, unidad }: DesgloseChartProps)
           </button>
           <button
             onClick={() => setChartType('pie')}
-            className={`min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`no-print min-h-10 rounded-lg px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:bg-interactive disabled:cursor-not-allowed disabled:opacity-50 ${
               chartType === 'pie'
                 ? 'bg-interactive text-text-primary font-medium'
                 : 'text-text-muted hover:bg-surface-1'

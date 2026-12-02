@@ -221,7 +221,7 @@ export const InputForm = ({ onSubmit }: InputFormProps) => {
       {/* Error al obtener datos climáticos */}
       {isClimateError && (
         <div role="alert" className="mt-1 text-sm text-danger">
-          ⚠️ No se pudieron obtener datos climáticos. Se usarán valores estándar.
+          No se pudieron cargar los datos climáticos. Revisa tu conexión o ajusta las temperaturas manualmente.
         </div>
       )}
 

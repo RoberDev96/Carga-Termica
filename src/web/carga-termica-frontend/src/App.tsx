@@ -25,6 +25,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
 
       <main className="mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 bg-surface-1 p-3 md:grid-cols-[minmax(320px,440px)_minmax(0,1fr)] md:gap-4 md:p-6 lg:gap-6">
+        <h1 className="col-span-full text-xl font-semibold tracking-[var(--tracking-display)] text-text-primary">Carga Térmica</h1>
         <InputForm onSubmit={handleCalculate} />
 
         <div className="min-w-0">
@@ -35,7 +36,14 @@ function App() {
             </Suspense>
           )}
         </div>
-      </main >
+        <footer className="col-span-full border-t border-border-subtle bg-surface-1 pt-4 text-sm text-text-muted">
+          <p>Los resultados son estimaciones basadas en promedios históricos y factores fijos. Deben verificarse antes de usarse para diseño o selección definitiva de equipos.</p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span>Metodología: estimación estacionaria de cargas térmicas.</span>
+            <span>Carga Térmica v1.0.0</span>
+          </div>
+        </footer>
+      </main>
       <ReactQueryDevtools initialIsOpen={true} />
     </QueryClientProvider>
 

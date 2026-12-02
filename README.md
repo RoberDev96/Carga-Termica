@@ -4,7 +4,7 @@ Aplicación web y motor TypeScript para estimar cargas térmicas de refrigeraci�
 
 El proyecto está organizado como un workspace pnpm: el motor está en `src/core/` y la interfaz React/Vite en `src/web/carga-termica-frontend/`. El frontend importa y ejecuta el motor directamente; no hay un servidor backend propio.
 
-> **Alcance del cálculo:** el código describe su enfoque como RTS, pero el motor actual no implementa series temporales radiantes ni perfiles horarios. Calcula cargas estacionarias con factores solares fijos por orientación. Los resultados son estimaciones y deben verificarse antes de usarse para diseño o selección definitiva de equipos.
+> **Alcance del cálculo:** aunque el módulo del motor se llama `rtsEngine.ts`, no implementa series temporales radiantes ni perfiles horarios. Calcula cargas estacionarias con factores solares fijos por orientación. Los resultados son estimaciones y deben verificarse antes de usarse para diseño o selección definitiva de equipos.
 
 ## Requisitos e instalación
 
@@ -48,6 +48,19 @@ Vite expone las variables con prefijo `VITE_` al código del navegador. Para cam
 3. Introduce o ajusta áreas de muros y ventanas para norte, sur, este y oeste; elige materiales, actividad y cargas de iluminación/equipos, además de las condiciones interiores y parámetros de infiltración.
 4. Pulsa **Calcular**. El esquema Zod valida los campos y `calculateLoads()` calcula refrigeración y calefacción.
 5. El modal de resultados permite alternar entre ambos casos y muestra totales, desglose y gráficos de barras o sectores.
+
+## Interfaz de usuario
+
+La interfaz sigue el preset Vercel Monochrome de Unslop. Los tokens de color, tipografía, superficies y espaciado están definidos en `src/web/carga-termica-frontend/src/styles/unslop-tokens.css`.
+
+El flujo de uso es:
+
+1. Seleccionar país y ciudad; al elegir una ubicación con coordenadas válidas, la aplicación carga datos climáticos históricos automáticamente.
+2. Completar las superficies de muros y ventanas por orientación, seleccionar materiales y proporcionar los datos de ocupación, iluminación, equipos e infiltración.
+3. Calcular las cargas y revisar refrigeración o calefacción en un modal con totales, desglose por contribución y gráficos.
+4. Tratar los resultados como estimaciones basadas en promedios históricos y factores fijos; deben verificarse antes de usarse para diseño o selección definitiva de equipos.
+
+La interfaz indica que el cálculo es una estimación estacionaria. No presenta el motor como una implementación del método RTS.
 
 Las temperaturas, humedad, presión, radiación y viento que devuelve NASA POWER son promedios derivados de datos históricos, no valores de diseño normativos. El periodo está fijado en `nasaPowerApi.ts`; no es configurable desde la interfaz.
 
@@ -122,7 +135,7 @@ La respuesta de cada modo contiene `watts`, `btuH`, `TR`, `desglose` y `detalles
 - `lib/nasaPowerApi.ts` solicita los parámetros diarios `T2M_MAX`, `T2M_MIN`, `ALLSKY_SFC_SW_DWN`, `RH2M`, `PS` y `WS10M`, y los transforma a los valores usados por el formulario.
 - `schemas/form.ts` valida superficies, actividad, temperaturas, humedad, ubicación, materiales e infiltración antes de enviar el formulario.
 
-El botón **Exportar PDF** que aparece en el modal todavía no tiene una acción conectada.
+La interfaz no ofrece un botón de exportación PDF sin acción asociada.
 
 ## API del motor
 
