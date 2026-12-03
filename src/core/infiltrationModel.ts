@@ -13,11 +13,11 @@ interface InfiltrationParams {
 }
 
 const WIND_FACTORS: Record<ShieldingClass, number> = {
-  1: 0.20,   // Muy protegido (urbano denso)
-  2: 0.25,   // Protegido (urbano)
-  3: 0.30,   // Semiprotegido (suburbano)
-  4: 0.35,   // Poco protegido (rural)
-  5: 0.40,   // Sin protección (costa, campo abierto)
+  1: 0.40,   // Sin obstrucciones: mayor exposición al viento
+  2: 0.35,   // Ligeramente protegido
+  3: 0.30,   // Protección normal
+  4: 0.25,   // Bien protegido
+  5: 0.20,   // Muy protegido: menor exposición al viento
 };
 
 function calcularFactorChimenea(altura: number): number {
@@ -44,17 +44,9 @@ function calcularTasaInfiltracion(
 }
 
 
-function estimarELA(areaPiso: number, ShieldingClass: ShieldingClass) {
-
-  const factorBase = {
-    1: 0.0004,  // Urbano denso → más hermético
-    2: 0.0006,
-    3: 0.0008,
-    4: 0.0010,
-    5: 0.0012,  // Costa/campo → menos hermético
-  };
-
-  return areaPiso * factorBase[ShieldingClass]
+function estimarELA(areaPiso: number) {
+  // Aproximación base; el abrigo contra viento no determina la hermeticidad.
+  return areaPiso * 0.0008;
 }
 
 function calcFlujoInfiltracion(ela: number, tasaInfiltracion: number): number {
@@ -77,7 +69,7 @@ export function calcularInfiltracion(params: InfiltrationParams): {
   } = params;
 
   // Calcular ELA (usar la proporcionada o estimar)
-  const ela = elaProvided ?? estimarELA(areaPiso, shieldingClass);
+  const ela = elaProvided ?? estimarELA(areaPiso);
 
   // Calcular tasa de infiltración
   const tasaInfiltracion = calcularTasaInfiltracion(
@@ -99,11 +91,11 @@ export function calcularInfiltracion(params: InfiltrationParams): {
 
 export function getShieldingClassDescription(shieldingClass: ShieldingClass): string {
   const descriptions = {
-    1: 'Muy protegido (edificios altos alrededor, centro urbano)',
-    2: 'Protegido (edificios de altura media, zona urbana)',
-    3: 'Semiprotegido (viviendas, zona suburbana)',
-    4: 'Poco protegido (edificios bajos, zona rural)',
-    5: 'Sin protección (costa, campo abierto)',
+    1: 'Sin obstrucciones (costa, campo abierto)',
+    2: 'Ligeramente protegido (pocas obstrucciones)',
+    3: 'Protección normal (entorno suburbano)',
+    4: 'Bien protegido (entorno urbano)',
+    5: 'Muy protegido (edificios y obstáculos cercanos)',
   };
   return descriptions[shieldingClass];
 }

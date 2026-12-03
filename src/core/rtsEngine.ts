@@ -26,14 +26,14 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   //Validaccion del clima
   let tempExterior = tempDisenoVerano
 
-  if ((!tempExterior || tempExterior === 0) && ciudad) {
+  if (tempExterior == null && ciudad) {
     const datosClimaLocal = climaDB[ciudad.toLowerCase()];
     if (datosClimaLocal) {
       tempExterior = datosClimaLocal.tempDisenoVerano;
     }
   }
 
-  if (!tempExterior || tempExterior === 0) {
+  if (tempExterior == null) {
     throw new Error(`No se encuentran los datos climaticos para la ciudad ${ciudad}`);
   }
 
@@ -96,7 +96,7 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   const cargaSolarTotal = gananciaSolarMurosTotal + gananciaSolarVentanasTotal;
 
   //Carga por Personas
-  const actiPersona = actividadesDB[tipoActividad || 'seatedVeryLight']
+  const actiPersona = actividadesDB[tipoActividad ?? 'seatedVeryLight']
   const cargaSensiblePersona = numPersonas * actiPersona.sensible;
   const cargaLatentePersona = numPersonas * actiPersona.latent
   const cargaPersonas = cargaSensiblePersona + cargaLatentePersona;
@@ -105,11 +105,11 @@ export function calculateCoolingLoad(config: BuildingConfig) {
 
   // Infiltracion
   const infiltracionParams = {
-    velocidadViento: velocidadViento || 3.5,
+    velocidadViento: velocidadViento ?? 3.5,
     deltaT: Math.abs(deltaT),
-    alturaEdificio: alturaEdificio || 3.0,
-    areaPiso: areaPiso || 100,
-    shieldingClass: (shieldingClass as ShieldingClass) || 3,
+    alturaEdificio: alturaEdificio ?? 3.0,
+    areaPiso: areaPiso ?? 100,
+    shieldingClass: (shieldingClass as ShieldingClass) ?? 3,
   };
 
   const { flujoAire } = calcularInfiltracion(infiltracionParams);
@@ -117,7 +117,7 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   // Carga sensible por infiltración calculada a partir del flujo másico de aire
   // m_dot (kg/s) * Cp (J/kgK) * |ΔT|
   const tempKelvin = temperaturaInterior + 273.15;
-  const densidadAire = (presionAtmosferica || 101.325) / (0.287 * tempKelvin);
+  const densidadAire = (presionAtmosferica ?? 101.325) / (0.287 * tempKelvin);
   const flujoMasico = (flujoAire / 3600) * densidadAire; // kg/s
   const Cp = 1005; // J/kgK
   const cargaInfiltracion = flujoMasico * Cp * Math.abs(deltaT);
@@ -125,10 +125,10 @@ export function calculateCoolingLoad(config: BuildingConfig) {
    
   const cargaLatenteInfiltracion = calcCargaLatenteInfiltracion({
     tempExterior: tempExterior,
-    humedadRelativaExterior: humedadRelativaExterior || 65,
-    presionAtmosferica: presionAtmosferica || 101.325,
+    humedadRelativaExterior: humedadRelativaExterior ?? 65,
+    presionAtmosferica: presionAtmosferica ?? 101.325,
     tempInterior: temperaturaInterior,
-    humedadRelativaInterior: humedadRelativaInterior || 50,
+    humedadRelativaInterior: humedadRelativaInterior ?? 50,
     flujoAireInfiltrado: flujoAire,
   });
 
@@ -173,7 +173,7 @@ export function calculateHeatingLoad(config: BuildingConfig) {
 
   let tempExterior = tempDisenoInvierno
 
-  if ((!tempExterior || tempExterior === 0) && ciudad) {
+  if (tempExterior == null && ciudad) {
     const datosClimaLocal = climaDB[ciudad.toLowerCase()];
     if (datosClimaLocal) {
       tempExterior = datosClimaLocal.tempDisenoInvierno;
@@ -182,7 +182,7 @@ export function calculateHeatingLoad(config: BuildingConfig) {
 
 
   //Validaccion del clima
-  if (!tempExterior || tempExterior === 0) {
+  if (tempExterior == null) {
     throw new Error(`No se encuentran los datos climaticos para la ciudad ${ciudad}`);
   }
 
@@ -245,37 +245,37 @@ export function calculateHeatingLoad(config: BuildingConfig) {
   const cargaSolarTotal = gananciaSolarMurosTotal + gananciaSolarVentanasTotal;
 
   //Carga por personas
-  const actPersona = actividadesDB[tipoActividad || 'seatedVeryLight'];
+  const actPersona = actividadesDB[tipoActividad ?? 'seatedVeryLight'];
   const cargaSensiblePersona = numPersonas * actPersona.sensible;
   const cargaLatentePersona = numPersonas * actPersona.latent;
   const cargaPersonas = cargaSensiblePersona + cargaLatentePersona;
 
-  const cargaParcial = cargaTransmisionMuros + cargaTransmisionVentanas - cargaSolarTotal + cargaPersonas + potenciaLuces + potenciaEquipos;
+  const cargaParcial = cargaTransmisionMuros + cargaTransmisionVentanas - cargaSolarTotal - cargaPersonas - potenciaLuces - potenciaEquipos;
 
   //Infiltracion
   const infiltracionParams = {
-    velocidadViento: velocidadViento || 3.5,
+    velocidadViento: velocidadViento ?? 3.5,
     deltaT: Math.abs(deltaT),
-    alturaEdificio: alturaEdificio || 3.0,
-    areaPiso: areaPiso || 100,
-    shieldingClass: (shieldingClass as ShieldingClass) || 3,
+    alturaEdificio: alturaEdificio ?? 3.0,
+    areaPiso: areaPiso ?? 100,
+    shieldingClass: (shieldingClass as ShieldingClass) ?? 3,
   };
 
   const { flujoAire } = calcularInfiltracion(infiltracionParams)
 
   // Carga sensible por infiltración (invierno) calculada por flujo másico
   const tempKelvinH = temperaturaInterior + 273.15;
-  const densidadAireH = (presionAtmosferica || 101.325) / (0.287 * tempKelvinH);
+  const densidadAireH = (presionAtmosferica ?? 101.325) / (0.287 * tempKelvinH);
   const flujoMasicoH = (flujoAire / 3600) * densidadAireH; // kg/s
   const CpH = 1005; // J/kgK
   const cargaInfiltracion = flujoMasicoH * CpH * Math.abs(deltaT);
 
   const cargaLatenteInfiltracion = calcCargaLatenteInfiltracion({
     tempExterior: tempExterior,
-    humedadRelativaExterior: humedadRelativaExterior || 65,
-    presionAtmosferica: presionAtmosferica || 101.325,
+    humedadRelativaExterior: humedadRelativaExterior ?? 65,
+    presionAtmosferica: presionAtmosferica ?? 101.325,
     tempInterior: temperaturaInterior,
-    humedadRelativaInterior: humedadRelativaInterior || 50,
+    humedadRelativaInterior: humedadRelativaInterior ?? 50,
     flujoAireInfiltrado: flujoAire,
   });
 
@@ -292,12 +292,12 @@ export function calculateHeatingLoad(config: BuildingConfig) {
     TR: parseFloat(TR.toFixed(2)),
     desglose: {
       transmision: Math.ceil(cargaTransmisionMuros + cargaTransmisionVentanas),
-      solar: Math.ceil(cargaSolarTotal),
-      cargaSensiblePersonas: Math.ceil(cargaSensiblePersona),
-      cargaLatentePersonas: Math.ceil(cargaLatentePersona),
+      solar: -Math.ceil(cargaSolarTotal),
+      cargaSensiblePersonas: -Math.ceil(cargaSensiblePersona),
+      cargaLatentePersonas: -Math.ceil(cargaLatentePersona),
       cargaLatenteInfiltracion: Math.ceil(cargaLatenteInfiltracion),
-      luces: potenciaLuces,
-      equipos: potenciaEquipos,
+      luces: -potenciaLuces,
+      equipos: -potenciaEquipos,
       infiltracion: Math.ceil(cargaInfiltracion)
     },
     detalles: {
