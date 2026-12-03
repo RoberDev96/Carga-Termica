@@ -1,0 +1,358 @@
+{
+  "target": "src/web/carga-termica-frontend",
+  "filesScanned": 14,
+  "files": [
+    "src/web/carga-termica-frontend/index.html",
+    "src/web/carga-termica-frontend/src/App.tsx",
+    "src/web/carga-termica-frontend/src/components/DesgloseChart.tsx",
+    "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+    "src/web/carga-termica-frontend/src/components/MaterialSelector.tsx",
+    "src/web/carga-termica-frontend/src/components/ResultsDisplay.tsx",
+    "src/web/carga-termica-frontend/src/components/ResultsModal.tsx",
+    "src/web/carga-termica-frontend/src/components/ResultsSkeleton.tsx",
+    "src/web/carga-termica-frontend/src/components/ResultSummary.tsx",
+    "src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx",
+    "src/web/carga-termica-frontend/src/components/SurfaceSummary.tsx",
+    "src/web/carga-termica-frontend/src/index.css",
+    "src/web/carga-termica-frontend/src/main.tsx",
+    "src/web/carga-termica-frontend/src/styles/unslop-tokens.css"
+  ],
+  "violations": [
+    {
+      "ruleId": "SLOP-LAYOUT-006",
+      "pillar": "layout",
+      "category": "layout",
+      "severity": "info",
+      "file": "src/web/carga-termica-frontend/src/App.tsx",
+      "line": 27,
+      "column": 7,
+      "message": "Arbitrary grid rhythm.",
+      "evidence": "mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 bg-surface-1 p-3 md:grid-cols-[minmax(320px,440px)_minmax(0,1fr)] md:gap-4 md:p-6 lg:gap-6",
+      "recommendation": "Use the archetype column contract and named spans instead of one-off grid templates."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 167,
+      "column": 7,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"project-name\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent px-3 py-2 text-text-primary transition-colors duration-(--dura...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 173,
+      "column": 9,
+      "message": "Unlabelled select.",
+      "evidence": "<select id=\"country\" value={selectedCountry} onChange={onCountryChange} disabled={loadingCountries} className=\"w-full rounded-md border border-border-subtle bg-surface-0 hover:b...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 195,
+      "column": 11,
+      "message": "Unlabelled select.",
+      "evidence": "<select id=\"city\" onChange={onCityChange} disabled={loadingCities} className=\"w-full rounded-md border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent ...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 302,
+      "column": 11,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"building-height\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums te...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 312,
+      "column": 11,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"floor-area\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-te...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 324,
+      "column": 9,
+      "message": "Unlabelled select.",
+      "evidence": "<select id=\"shielding-class\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 340,
+      "column": 7,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"people-count\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 345,
+      "column": 9,
+      "message": "Unlabelled select.",
+      "evidence": "<select id=\"activity-type\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition-c...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 356,
+      "column": 7,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"lighting-power\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-te...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 360,
+      "column": 7,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"equipment-power\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-t...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 364,
+      "column": 7,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"indoor-temperature\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums tex...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/InputForm.tsx",
+      "line": 372,
+      "column": 9,
+      "message": "Unlabelled input.",
+      "evidence": "<input id=\"indoor-humidity\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabul...",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/MaterialSelector.tsx",
+      "line": 67,
+      "column": 9,
+      "message": "Unlabelled select.",
+      "evidence": "<select id={`${selectorId}-category`} value={categoriaSeleccionada} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-010",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/MaterialSelector.tsx",
+      "line": 89,
+      "column": 11,
+      "message": "Unlabelled select.",
+      "evidence": "<select id={`${selectorId}-choice`} value={value} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the select."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx",
+      "line": 99,
+      "column": 15,
+      "message": "Unlabelled input.",
+      "evidence": "<input id={`${surfaceId}-north`} type=\"number\" value={values.norte || ''} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx",
+      "line": 118,
+      "column": 15,
+      "message": "Unlabelled input.",
+      "evidence": "<input id={`${surfaceId}-south`} type=\"number\" value={values.sur || ''} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx",
+      "line": 137,
+      "column": 15,
+      "message": "Unlabelled input.",
+      "evidence": "<input id={`${surfaceId}-east`} type=\"number\" value={values.este || ''} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-009",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "error",
+      "file": "src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx",
+      "line": 156,
+      "column": 15,
+      "message": "Unlabelled input.",
+      "evidence": "<input id={`${surfaceId}-west`} type=\"number\" value={values.oeste || ''} onChange={(e) =>",
+      "recommendation": "Associate a persistent label, aria-label, or aria-labelledby with the input."
+    },
+    {
+      "ruleId": "SLOP-UX-006",
+      "pillar": "ux",
+      "category": "ux",
+      "severity": "warning",
+      "file": "src/web/carga-termica-frontend/src/components/SurfaceSummary.tsx",
+      "line": 19,
+      "column": 5,
+      "message": "Missing disabled state.",
+      "evidence": "w-full cursor-pointer rounded-lg border border-border-subtle bg-surface-1 p-4 text-left text-text-primary transition-[color,background-color,border-color,box-shadow,transform] d...",
+      "recommendation": "Style disabled controls and set the native disabled or aria-disabled behavior with readable contrast."
+    },
+    {
+      "ruleId": "SLOP-TOKEN-006",
+      "pillar": "token",
+      "category": "token",
+      "severity": "info",
+      "file": "src/web/carga-termica-frontend/src/styles/unslop-tokens.css",
+      "line": 57,
+      "column": 3,
+      "message": "Non-semantic token name.",
+      "evidence": "--spacing",
+      "recommendation": "Rename implementation-only variables to semantic roles such as surface-1, text-muted, or accent."
+    }
+  ],
+  "score": 85,
+  "designCraftScore": 85,
+  "pillarScores": [
+    {
+      "id": "color",
+      "code": "SLOP-COLOR",
+      "name": "Color & Contrast",
+      "score": 100,
+      "grade": "A+",
+      "violations": 0
+    },
+    {
+      "id": "typography",
+      "code": "SLOP-TYPE",
+      "name": "Typography & Hierarchy",
+      "score": 100,
+      "grade": "A+",
+      "violations": 0
+    },
+    {
+      "id": "layout",
+      "code": "SLOP-LAYOUT",
+      "name": "Layout & Spatial Rhythm",
+      "score": 98,
+      "grade": "A+",
+      "violations": 1
+    },
+    {
+      "id": "surface",
+      "code": "SLOP-SURFACE",
+      "name": "Surface & Elevation",
+      "score": 100,
+      "grade": "A+",
+      "violations": 0
+    },
+    {
+      "id": "copy",
+      "code": "SLOP-COPY",
+      "name": "Copy & Microcopy",
+      "score": 100,
+      "grade": "A+",
+      "violations": 0
+    },
+    {
+      "id": "ux",
+      "code": "SLOP-UX",
+      "name": "Interaction & Motion",
+      "score": 0,
+      "grade": "F",
+      "violations": 19
+    },
+    {
+      "id": "token",
+      "code": "SLOP-TOKEN",
+      "name": "Theme & Token Architecture",
+      "score": 98,
+      "grade": "A+",
+      "violations": 1
+    }
+  ],
+  "grade": "B",
+  "summary": {
+    "errors": 18,
+    "warnings": 1,
+    "infos": 2,
+    "byRule": {
+      "SLOP-LAYOUT-006": 1,
+      "SLOP-UX-009": 12,
+      "SLOP-UX-010": 6,
+      "SLOP-UX-006": 1,
+      "SLOP-TOKEN-006": 1
+    },
+    "byCategory": {
+      "color": 0,
+      "layout": 1,
+      "elevation": 0,
+      "typography": 0,
+      "spacing": 0,
+      "copy": 0,
+      "ux": 19,
+      "token": 1
+    }
+  },
+  "refactoringPrompt": "# unslop refactoring brief\n\nDesign Craft Score: 85/100 (B).\n\nRefactor the violations below without changing product behavior or content. Reuse semantic tokens; do not swap one set of arbitrary values for another.\n\n## Required changes\n\n### src/web/carga-termica-frontend/src/App.tsx:27:7 — SLOP-LAYOUT-006\n- Problem: Arbitrary grid rhythm.\n- Evidence: `mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 bg-surface-1 p-3 md:grid-cols-[minmax(320px,440px)_minmax(0,1fr)] md:gap-4 md:p-6 lg:gap-6`\n- Change: Use the archetype column contract and named spans instead of one-off grid templates.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:167:7 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"project-name\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent px-3 py-2 text-text-primary transition-colors duration-(--dura...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:173:9 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id=\"country\" value={selectedCountry} onChange={onCountryChange} disabled={loadingCountries} className=\"w-full rounded-md border border-border-subtle bg-surface-0 hover:b...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:195:11 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id=\"city\" onChange={onCityChange} disabled={loadingCities} className=\"w-full rounded-md border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent ...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:302:11 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"building-height\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums te...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:312:11 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"floor-area\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 tabular-nums text-te...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:324:9 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id=\"shielding-class\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:340:7 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"people-count\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-text...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:345:9 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id=\"activity-type\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 text-text-primary transition-c...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:356:7 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"lighting-power\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-te...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:360:7 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"equipment-power\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums text-t...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:364:7 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"indoor-temperature\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabular-nums tex...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/InputForm.tsx:372:9 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id=\"indoor-humidity\" type=\"number\" className=\"w-full rounded-lg border border-border-subtle bg-surface-0 hover:border-accent hover:border-accent px-3 py-2 font-mono tabul...`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/MaterialSelector.tsx:67:9 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id={\\`${selectorId}-category\\`} value={categoriaSeleccionada} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/MaterialSelector.tsx:89:11 — SLOP-UX-010\n- Problem: Unlabelled select.\n- Evidence: `<select id={\\`${selectorId}-choice\\`} value={value} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the select.\n\n### src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx:99:15 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id={\\`${surfaceId}-north\\`} type=\"number\" value={values.norte || ''} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx:118:15 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id={\\`${surfaceId}-south\\`} type=\"number\" value={values.sur || ''} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx:137:15 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id={\\`${surfaceId}-east\\`} type=\"number\" value={values.este || ''} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/SurfaceInputModal.tsx:156:15 — SLOP-UX-009\n- Problem: Unlabelled input.\n- Evidence: `<input id={\\`${surfaceId}-west\\`} type=\"number\" value={values.oeste || ''} onChange={(e) =>`\n- Change: Associate a persistent label, aria-label, or aria-labelledby with the input.\n\n### src/web/carga-termica-frontend/src/components/SurfaceSummary.tsx:19:5 — SLOP-UX-006\n- Problem: Missing disabled state.\n- Evidence: `w-full cursor-pointer rounded-lg border border-border-subtle bg-surface-1 p-4 text-left text-text-primary transition-[color,background-color,border-color,box-shadow,transform] d...`\n- Change: Style disabled controls and set the native disabled or aria-disabled behavior with readable contrast.\n\n### src/web/carga-termica-frontend/src/styles/unslop-tokens.css:57:3 — SLOP-TOKEN-006\n- Problem: Non-semantic token name.\n- Evidence: `--spacing`\n- Change: Rename implementation-only variables to semantic roles such as surface-1, text-muted, or accent.\n\n## Acceptance criteria\n- Use one coherent type scale and no more than three font weights per component tree.\n- Put display headings on a tight tracking token and all numeric UI on tabular figures.\n- Derive spacing and radii from semantic tokens with no same-element utility conflicts.\n- Replace heavy raw elevation with subtle borders and intentional layered tokens.\n- Run `npx -y unslop-mcp audit .` and manually verify contrast, focus, responsive layout, and reduced motion."
+}
