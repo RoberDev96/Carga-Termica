@@ -1,14 +1,14 @@
-import { describe, expect, it } from 'vitest';
-import { calcularInfiltracion } from '../infiltrationModel';
+import { describe, expect, it } from "vitest";
+import { calcularInfiltracion } from "../infiltrationModel";
 
-describe('calcularInfiltracion', () => {
-  it('returns plausible values', () => {
+describe("calcularInfiltracion", () => {
+  it("returns plausible values", () => {
     const res = calcularInfiltracion({
       velocidadViento: 3.5,
       deltaT: 10,
       alturaEdificio: 3,
       areaPiso: 100,
-      shieldingClass: 3
+      shieldingClass: 3,
     });
 
     expect(res.flujoAire).toBeGreaterThan(0);

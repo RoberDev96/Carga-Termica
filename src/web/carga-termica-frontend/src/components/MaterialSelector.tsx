@@ -1,5 +1,5 @@
-import { useId, useState } from 'react';
-import { useMaterials } from '../hooks/useMaterials';
+import { useId, useState } from "react";
+import { useMaterials } from "../hooks/useMaterials";
 
 interface MaterialSelectorProps {
   value: string;
@@ -20,7 +20,10 @@ export function MaterialSelector({
 }: MaterialSelectorProps) {
   const selectorId = useId();
   const { materialesAgrupados, categoriasOrdenadas } = useMaterials();
-  const categoriasPermitidas = materialCategory?.split('|').map((cat) => cat.trim()).filter(Boolean);
+  const categoriasPermitidas = materialCategory
+    ?.split("|")
+    .map((cat) => cat.trim())
+    .filter(Boolean);
   const categoriasVisibles = categoriasPermitidas?.length
     ? categoriasOrdenadas.filter((cat) => categoriasPermitidas.includes(cat))
     : categoriasOrdenadas;
@@ -28,9 +31,11 @@ export function MaterialSelector({
     // Si hay un valor seleccionado, buscar su categoría
     value
       ? Object.entries(materialesAgrupados).find(([, materiales]) =>
-        materiales.some((m) => m.id === value)
-      )?.[0] || categoriasVisibles[0] || ''
-      : categoriasVisibles[0] || ''
+          materiales.some((m) => m.id === value),
+        )?.[0] ||
+          categoriasVisibles[0] ||
+          ""
+      : categoriasVisibles[0] || "",
   );
 
   // Obtener materiales de la categoría seleccionada
@@ -45,23 +50,30 @@ export function MaterialSelector({
     if (primerosMateriales.length > 0) {
       onChange(primerosMateriales[0].id);
     } else {
-      onChange('');
+      onChange("");
     }
   };
 
   // Obtener el material seleccionado
   const materialSeleccionado = value
-    ? Object.values(materialesAgrupados).flat().find((m) => m.id === value)
+    ? Object.values(materialesAgrupados)
+        .flat()
+        .find((m) => m.id === value)
     : null;
 
   // Verificar si es un vidrio (tiene propiedades específicas)
-  const esVidrio = materialSeleccionado?.categoria === 'Vidrios' && materialSeleccionado.propiedades;
+  const esVidrio =
+    materialSeleccionado?.categoria === "Vidrios" &&
+    materialSeleccionado.propiedades;
 
   return (
     <div className="space-y-2">
       {/* Selector de categoría */}
       <div>
-        <label htmlFor={`${selectorId}-category`} className="block text-sm font-semibold text-text-primary mb-1">
+        <label
+          htmlFor={`${selectorId}-category`}
+          className="block text-sm font-semibold text-text-primary mb-1"
+        >
           Categoría de Material
         </label>
         <select
@@ -83,7 +95,10 @@ export function MaterialSelector({
       {/* Selector de material específico */}
       {categoriaSeleccionada && (
         <div>
-          <label htmlFor={`${selectorId}-choice`} className="block text-sm font-semibold text-text-primary mb-1">
+          <label
+            htmlFor={`${selectorId}-choice`}
+            className="block text-sm font-semibold text-text-primary mb-1"
+          >
             Material
           </label>
           <select
@@ -96,14 +111,15 @@ export function MaterialSelector({
           >
             <option value="">
               {materialesDeCategoria.length === 0
-                ? 'No hay materiales en esta categoría'
-                : 'Selecciona un material'}
+                ? "No hay materiales en esta categoría"
+                : "Selecciona un material"}
             </option>
             {materialesDeCategoria.map((material) => (
               <option key={material.id} value={material.id}>
                 {material.nombre}
                 {material.densidad && ` (${material.densidad} kg/m³)`}
-                {material.conductividad && ` | k: ${material.conductividad} W/mK`}
+                {material.conductividad &&
+                  ` | k: ${material.conductividad} W/mK`}
               </option>
             ))}
           </select>
@@ -194,12 +210,14 @@ export function MaterialSelector({
                   <div className="flex justify-between col-span-2">
                     <span className="text-text-muted">Low-E:</span>
                     <span className="font-medium text-success">
-                      {materialSeleccionado.propiedades.lowE ? '✅ Sí' : '❌ No'}
+                      {materialSeleccionado.propiedades.lowE
+                        ? "✅ Sí"
+                        : "❌ No"}
                     </span>
                   </div>
                 )}
                 {materialSeleccionado.propiedades?.coating &&
-                  materialSeleccionado.propiedades.coating !== 'none' && (
+                  materialSeleccionado.propiedades.coating !== "none" && (
                     <div className="flex justify-between col-span-2">
                       <span className="text-text-muted">Recubrimiento:</span>
                       <span className="font-medium text-text-primary capitalize">
@@ -208,7 +226,7 @@ export function MaterialSelector({
                     </div>
                   )}
                 {materialSeleccionado.propiedades?.seguridad &&
-                  materialSeleccionado.propiedades.seguridad !== 'none' && (
+                  materialSeleccionado.propiedades.seguridad !== "none" && (
                     <div className="flex justify-between col-span-2">
                       <span className="text-text-muted">Seguridad:</span>
                       <span className="font-medium text-text-primary capitalize">
@@ -218,7 +236,9 @@ export function MaterialSelector({
                   )}
                 {materialSeleccionado.propiedades?.altaGanancia && (
                   <div className="flex justify-between col-span-2">
-                    <span className="text-text-muted">Alta ganancia solar:</span>
+                    <span className="text-text-muted">
+                      Alta ganancia solar:
+                    </span>
                     <span className="font-medium text-warning">✅ Sí</span>
                   </div>
                 )}

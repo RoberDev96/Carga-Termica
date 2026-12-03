@@ -1,4 +1,3 @@
-
 interface LatentLoadParams {
   // Datos del aire exterior
   tempExterior: number;
@@ -13,22 +12,18 @@ interface LatentLoadParams {
   flujoAireInfiltrado: number;
 }
 
-
 function calcHumedadAboluta(temp: number, hr: number, presion: number) {
-
-  const presionVaporSaturacion = 0.61078 * Math.exp(
-    (17.27 * temp) / (temp + 237.3)
-  );
+  const presionVaporSaturacion =
+    0.61078 * Math.exp((17.27 * temp) / (temp + 237.3));
   const presionVapor = (hr / 100) * presionVaporSaturacion;
 
-  return 0.62198 * presionVapor / (presion - presionVapor)
-
+  return (0.62198 * presionVapor) / (presion - presionVapor);
 }
 
 /**
  * Carga latente por infiltración (Watts)
  * Q_latent = m_dot * h_fg * (W_exterior - W_interior)
- * 
+ *
  * Donde:
  * - m_dot = flujo másico de aire (kg/s)
  * - h_fg = calor latente de vaporización (≈ 2501 kJ/kg a 0°C)
@@ -36,21 +31,27 @@ function calcHumedadAboluta(temp: number, hr: number, presion: number) {
  */
 
 export function calcCargaLatenteInfiltracion(params: LatentLoadParams): number {
-
-
   const {
     tempExterior,
     humedadRelativaExterior,
     presionAtmosferica,
     tempInterior,
     humedadRelativaInterior,
-    flujoAireInfiltrado
+    flujoAireInfiltrado,
   } = params;
 
-  const wExterior = calcHumedadAboluta(tempExterior, humedadRelativaExterior, presionAtmosferica);
-  const wInterior = calcHumedadAboluta(tempInterior, humedadRelativaInterior, presionAtmosferica);
+  const wExterior = calcHumedadAboluta(
+    tempExterior,
+    humedadRelativaExterior,
+    presionAtmosferica,
+  );
+  const wInterior = calcHumedadAboluta(
+    tempInterior,
+    humedadRelativaInterior,
+    presionAtmosferica,
+  );
 
-  if (wExterior <= wInterior) return 0
+  if (wExterior <= wInterior) return 0;
 
   // Densidad del aire (kg/m3)
   const tempKelvin = tempInterior + 273.15;
@@ -65,8 +66,7 @@ export function calcCargaLatenteInfiltracion(params: LatentLoadParams): number {
   //Carga latente (kw)
   const potenciaLatente = flujoMasico * hfg * (wExterior - wInterior);
 
-  const potenciaLatenteW = potenciaLatente * 1000
+  const potenciaLatenteW = potenciaLatente * 1000;
 
-  return potenciaLatenteW
-
+  return potenciaLatenteW;
 }

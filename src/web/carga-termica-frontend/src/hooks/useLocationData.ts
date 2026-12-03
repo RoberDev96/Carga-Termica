@@ -1,6 +1,4 @@
-
 import { useCallback, useEffect, useState } from "react";
-
 
 interface Country {
   id: number;
@@ -33,48 +31,45 @@ interface RawCity {
 }
 
 const stateModules = import.meta.glob<{ default: State[] }>(
-  '/node_modules/@countrystatecity/countries/dist/data/*/states.json'
+  "/node_modules/@countrystatecity/countries/dist/data/*/states.json",
 );
 
 const cityModules = import.meta.glob<{ default: RawCity[] }>(
-  '/node_modules/@countrystatecity/countries/dist/data/*/*/cities.json'
+  "/node_modules/@countrystatecity/countries/dist/data/*/*/cities.json",
 );
 
 export function useLocationData() {
-
   const [countries, setCountries] = useState<Country[]>([]);
   const [cities, setCities] = useState<City[]>([]);
-  const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [loadingCities, setLoadingCities] = useState(false);
 
-
-
   useEffect(() => {
     const loadCountries = async () => {
-      setLoadingCountries(true)
+      setLoadingCountries(true);
 
       try {
-        const { default: data } = await import('@countrystatecity/countries/data/countries.json');
+        const { default: data } =
+          await import("@countrystatecity/countries/data/countries.json");
 
         const sorted = [...data].sort((a: Country, b: Country) =>
-          a.name.localeCompare(b.name)
+          a.name.localeCompare(b.name),
         );
         setCountries(sorted);
       } catch (error) {
-        console.error('Error cargando paises', error);
+        console.error("Error cargando paises", error);
       } finally {
-        setLoadingCountries(false)
+        setLoadingCountries(false);
       }
-    }
-    loadCountries()
-  }, [])
-
+    };
+    loadCountries();
+  }, []);
 
   const handleCountryChange = useCallback(async (countryCode: string) => {
     setSelectedCountry(countryCode);
-    setCities([])
+    setCities([]);
     setSelectedCity(null);
 
     if (!countryCode) return;
@@ -82,8 +77,8 @@ export function useLocationData() {
     setLoadingCities(true);
 
     try {
-      const stateModuleKey = Object.keys(stateModules).find(path =>
-        path.endsWith(`-${countryCode}/states.json`)
+      const stateModuleKey = Object.keys(stateModules).find((path) =>
+        path.endsWith(`-${countryCode}/states.json`),
       );
 
       if (!stateModuleKey) {
@@ -91,22 +86,24 @@ export function useLocationData() {
         return;
       }
 
-      const countryDir = stateModuleKey.split('/').at(-2);
+      const countryDir = stateModuleKey.split("/").at(-2);
       const { default: states } = await stateModules[stateModuleKey]();
-      const stateNames = new Map(states.map(state => [state.iso2, state.name]));
+      const stateNames = new Map(
+        states.map((state) => [state.iso2, state.name]),
+      );
 
-      const cityModuleKeys = Object.keys(cityModules).filter(path =>
-        countryDir && path.includes(`/${countryDir}/`)
+      const cityModuleKeys = Object.keys(cityModules).filter(
+        (path) => countryDir && path.includes(`/${countryDir}/`),
       );
 
       const cityGroups = await Promise.all(
-        cityModuleKeys.map(async path => {
+        cityModuleKeys.map(async (path) => {
           const { default: stateCities } = await cityModules[path]();
           return stateCities;
-        })
+        }),
       );
 
-      const cities = cityGroups.flat().map(city => {
+      const cities = cityGroups.flat().map((city) => {
         const stateName = stateNames.get(city.state_code);
 
         return {
@@ -118,25 +115,27 @@ export function useLocationData() {
       });
 
       const sorted = [...cities].sort((a: City, b: City) =>
-        a.name.localeCompare(b.name)
+        a.name.localeCompare(b.name),
       );
       setCities(sorted);
-
     } catch (error) {
-      console.error(`Error cargando ciudades para ${countryCode}:`, error)
+      console.error(`Error cargando ciudades para ${countryCode}:`, error);
     } finally {
-      setLoadingCities(false)
+      setLoadingCities(false);
     }
-  }, [])
+  }, []);
 
-  const selectCityByName = useCallback((cityName: string) => {
-    const city = cities.find(c => c.name === cityName);
-    if (city) {
-      setSelectedCity(city);
-      return city;
-    }
-    return null;
-  }, [cities])
+  const selectCityByName = useCallback(
+    (cityName: string) => {
+      const city = cities.find((c) => c.name === cityName);
+      if (city) {
+        setSelectedCity(city);
+        return city;
+      }
+      return null;
+    },
+    [cities],
+  );
 
   return {
     countries,

@@ -50,9 +50,9 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
   --radius-full: 9999px;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
   /* --spacing es la unidad base de Tailwind v4 (theme.css:325). SLOP-TOKEN-006 no aplica: renombrarla rompe la escala de espaciado. */
   --spacing: 4px;
   --spacing-0: 0px;
@@ -66,7 +66,7 @@
   --spacing-40: 40px;
   --spacing-48: 48px;
   --spacing-64: 64px;
-  --ease-default: cubic-bezier(0.2,0,0,1);
+  --ease-default: cubic-bezier(0.2, 0, 0, 1);
   --duration-default: 120ms;
   --container-content: 1280px;
 }
@@ -118,9 +118,9 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
   --radius-full: 9999px;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
   --spacing-base: 4px;
   --spacing-0: 0px;
   --spacing-4: 4px;
@@ -133,7 +133,7 @@
   --spacing-40: 40px;
   --spacing-48: 48px;
   --spacing-64: 64px;
-  --ease-default: cubic-bezier(0.2,0,0,1);
+  --ease-default: cubic-bezier(0.2, 0, 0, 1);
   --duration-default: 120ms;
   --content-max: 1280px;
   --layout-columns: 12;

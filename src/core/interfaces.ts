@@ -1,7 +1,7 @@
 import type { ShieldingClass } from "./infiltrationModel";
 
 export interface ClimaData {
-  nombre: string
+  nombre: string;
   tempDisenoVerano: number;
   tempDisenoInvierno: number;
   radiacionSolar: number;
@@ -9,13 +9,13 @@ export interface ClimaData {
 
 export interface PropiedadesVidrio {
   uValor: number;
-  shgc?: number;     
-  vt?: number;       
-  tipo: 'simple' | 'doble' | 'triple' | 'laminado';
-  gas?: 'aire' | 'argon' | 'krypton' | 'xenon';
+  shgc?: number;
+  vt?: number;
+  tipo: "simple" | "doble" | "triple" | "laminado";
+  gas?: "aire" | "argon" | "krypton" | "xenon";
   lowE?: boolean;
-  coating?: 'reflectante' | 'absorbente' | 'none';
-  seguridad?: 'templado' | 'laminado' | 'none';
+  coating?: "reflectante" | "absorbente" | "none";
+  seguridad?: "templado" | "laminado" | "none";
   altaGanancia?: boolean;
 }
 
@@ -27,26 +27,25 @@ export interface MaterialData {
   conductividad?: number;
   espesor_mm?: number;
   categoria?: string;
-  propiedades?: PropiedadesVidrio;  // Nuevo: para vidrios
+  propiedades?: PropiedadesVidrio; // Nuevo: para vidrios
 }
-
 
 // Tipos de actividad según ASHRAE
 export type ActividadType =
-  | 'seatedTheater'
-  | 'seatedTheaterNight'
-  | 'seatedVeryLight'
-  | 'moderatelyActive'
-  | 'standingLightWork'
-  | 'walkingStanding'
-  | 'sedentaryWork'
-  | 'lightBenchWork'
-  | 'moderateDancing'
-  | 'walking3mph'
-  | 'bowling'
-  | 'heavyWork'
-  | 'heavyMachineWork'
-  | 'athletics';
+  | "seatedTheater"
+  | "seatedTheaterNight"
+  | "seatedVeryLight"
+  | "moderatelyActive"
+  | "standingLightWork"
+  | "walkingStanding"
+  | "sedentaryWork"
+  | "lightBenchWork"
+  | "moderateDancing"
+  | "walking3mph"
+  | "bowling"
+  | "heavyWork"
+  | "heavyMachineWork"
+  | "athletics";
 
 // Datos de calor por persona según actividad
 export interface PersonaHeatData {
@@ -101,8 +100,8 @@ export interface BuildingConfig {
   humedadRelativaInterior: number;
 
   // para infiltracion
-  alturaEdificio: number;          // m
-  areaPiso: number;                // m²
-  shieldingClass: ShieldingClass;  // 1-5
+  alturaEdificio: number; // m
+  areaPiso: number; // m²
+  shieldingClass: ShieldingClass; // 1-5
   velocidadViento: number; // m/s
 }

@@ -1,5 +1,5 @@
-import materialsASHRAE from './materialsASHRAE.json';
-import type { MaterialData } from './interfaces';
+import materialsASHRAE from "./materialsASHRAE.json";
+import type { MaterialData } from "./interfaces";
 
 export interface MaterialASHRAE {
   nombre: string;
@@ -27,7 +27,9 @@ export function getMaterialASHRAE(id: string): MaterialASHRAE | null {
 }
 
 // Función para obtener todos los materiales de una categoría
-export function getMaterialsByCategory(categoria: string): MaterialASHRAEWithId[] {
+export function getMaterialsByCategory(
+  categoria: string,
+): MaterialASHRAEWithId[] {
   const result: MaterialASHRAEWithId[] = [];
   for (const [catKey, catValue] of Object.entries(materialsASHRAE.categories)) {
     if (catKey === categoria) {
@@ -44,12 +46,12 @@ export function getMaterialsByCategory(categoria: string): MaterialASHRAEWithId[
 export function toDatabaseFormat(material: MaterialASHRAE): MaterialData {
   // Calcular resistencia térmica a partir de conductividad y espesor
   let resistenciaTermica = material.resistencia;
-  
+
   if (!resistenciaTermica && material.conductividad && material.espesor_mm) {
     // R = t / k (t en metros)
-    resistenciaTermica = (material.espesor_mm / 1000) / material.conductividad;
+    resistenciaTermica = material.espesor_mm / 1000 / material.conductividad;
   }
-  
+
   if (!resistenciaTermica) {
     // Valor por defecto si no se puede calcular
     resistenciaTermica = 0.5;
@@ -66,7 +68,7 @@ export function toDatabaseFormat(material: MaterialASHRAE): MaterialData {
 // Función para obtener todos los materiales en formato database
 export function getAllMaterialsForDatabase(): Record<string, MaterialData> {
   const result: Record<string, MaterialData> = {};
-  
+
   for (const category of Object.values(materialsASHRAE.categories)) {
     const materials = category.materials as Record<string, MaterialASHRAE>;
     for (const [id, material] of Object.entries(materials)) {
@@ -81,6 +83,6 @@ export function getAllMaterialsForDatabase(): Record<string, MaterialData> {
       };
     }
   }
-  
+
   return result;
 }

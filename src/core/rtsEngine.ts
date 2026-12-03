@@ -1,6 +1,11 @@
 import { actividadesDB } from "./actividadesPersBD";
 import { Rse, Rsi, DEFAULT_VALUES } from "./constants";
-import { climaDB, gananciaSolarPorOrientacionMuros, gananciaSolarPorOrientacionVentanas, materialesDB } from './database'
+import {
+  climaDB,
+  gananciaSolarPorOrientacionMuros,
+  gananciaSolarPorOrientacionVentanas,
+  materialesDB,
+} from "./database";
 import { calcularInfiltracion } from "./infiltrationModel";
 import type { ShieldingClass } from "./infiltrationModel";
 
@@ -8,23 +13,52 @@ import type { BuildingConfig } from "./interfaces";
 import { calcCargaLatenteInfiltracion } from "./latentLoad";
 
 export function calcularUValor(resistenciaTermica: number): number {
-
   // U = 1 / (Rsi + R_material + Rse)
   // Calcula la transmitancia térmica (W/m²K) a partir de la resistencia del material
-  const result = 1 / (Rsi + resistenciaTermica + Rse)
+  const result = 1 / (Rsi + resistenciaTermica + Rse);
 
-  return result
-
+  return result;
 }
 
 export function calculateCoolingLoad(config: BuildingConfig) {
+  const {
+    areaMurosEste,
+    areaMurosNorte,
+    areaMurosOeste,
+    areaMurosSur,
+    areaVentanasEste,
+    areaVentanasNorte,
+    areaVentanasOeste,
+    areaVentanasSur,
+    ciudad,
+    numPersonas,
+    potenciaEquipos,
+    potenciaLuces,
+    temperaturaInterior,
+    materialMuro,
+    materialVentana,
+    radiacionSolar,
+    tempDisenoVerano,
+    tipoActividad,
+    humedadRelativaExterior,
+    humedadRelativaInterior,
+    presionAtmosferica,
+    alturaEdificio,
+    areaPiso,
+    shieldingClass,
+    velocidadViento,
+  } = config;
 
-  const { areaMurosEste, areaMurosNorte, areaMurosOeste, areaMurosSur, areaVentanasEste, areaVentanasNorte, areaVentanasOeste, areaVentanasSur, ciudad, numPersonas, potenciaEquipos, potenciaLuces, temperaturaInterior, materialMuro, materialVentana, radiacionSolar, tempDisenoVerano, tipoActividad, humedadRelativaExterior, humedadRelativaInterior, presionAtmosferica, alturaEdificio, areaPiso, shieldingClass, velocidadViento } = config
-
-  const { factorSeguridad, factorSombreado, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
+  const {
+    factorSeguridad,
+    factorSombreado,
+    factorUVentana,
+    factorGananciaSolarMuros,
+    factorGananciaSolarVentanas,
+  } = DEFAULT_VALUES;
 
   //Validaccion del clima
-  let tempExterior = tempDisenoVerano
+  let tempExterior = tempDisenoVerano;
 
   if (tempExterior == null && ciudad) {
     const datosClimaLocal = climaDB[ciudad.toLowerCase()];
@@ -34,10 +68,12 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   }
 
   if (tempExterior == null) {
-    throw new Error(`No se encuentran los datos climaticos para la ciudad ${ciudad}`);
+    throw new Error(
+      `No se encuentran los datos climaticos para la ciudad ${ciudad}`,
+    );
   }
 
-  const materialMuroData = materialesDB[materialMuro]
+  const materialMuroData = materialesDB[materialMuro];
 
   if (!materialMuroData) {
     throw new Error(`Material "${materialMuroData}" no encontrado`);
@@ -45,7 +81,9 @@ export function calculateCoolingLoad(config: BuildingConfig) {
 
   const materialVentanaData = materialesDB[materialVentana];
   if (!materialVentanaData) {
-    throw new Error(`Material para ventanas "${materialVentana}" no encontrado`);
+    throw new Error(
+      `Material para ventanas "${materialVentana}" no encontrado`,
+    );
   }
 
   const UValorMuros = calcularUValor(materialMuroData.resistenciaTermica);
@@ -55,19 +93,24 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   if (materialVentanaData.resistenciaTermica) {
     // Usar la resistencia térmica del material
     UValorVentanas = 1 / (Rsi + materialVentanaData.resistenciaTermica + Rse);
-  } else if (materialVentanaData.conductividad && materialVentanaData.espesor_mm) {
+  } else if (
+    materialVentanaData.conductividad &&
+    materialVentanaData.espesor_mm
+  ) {
     // Calcular R a partir de conductividad y espesor
-    const resistencia = (materialVentanaData.espesor_mm / 1000) / materialVentanaData.conductividad;
+    const resistencia =
+      materialVentanaData.espesor_mm / 1000 / materialVentanaData.conductividad;
     UValorVentanas = 1 / (Rsi + resistencia + Rse);
   } else {
     // Fallback: usar factorUVentana de DEFAULT_VALUES
     UValorVentanas = factorUVentana;
   }
 
-
   //  Áreas totales para transmisión
-  const areaMurosTotal = areaMurosNorte + areaMurosSur + areaMurosEste + areaMurosOeste;
-  const areaVentanasTotal = areaVentanasNorte + areaVentanasSur + areaVentanasEste + areaVentanasOeste;
+  const areaMurosTotal =
+    areaMurosNorte + areaMurosSur + areaMurosEste + areaMurosOeste;
+  const areaVentanasTotal =
+    areaVentanasNorte + areaVentanasSur + areaVentanasEste + areaVentanasOeste;
 
   //  Carga por transmisión (NO depende de orientación)
   const deltaT = tempExterior - temperaturaInterior;
@@ -76,32 +119,78 @@ export function calculateCoolingLoad(config: BuildingConfig) {
 
   //  Ganancia solar por muros (depende de orientación)
 
-  const gananciaMurosNorte = areaMurosNorte * gananciaSolarPorOrientacionMuros.N * factorSombreado * factorGananciaSolarMuros;
-  const gananciaMurosSur = areaMurosSur * gananciaSolarPorOrientacionMuros.S * factorSombreado * factorGananciaSolarMuros;
-  const gananciaMurosEste = areaMurosEste * gananciaSolarPorOrientacionMuros.E * factorSombreado * factorGananciaSolarMuros;
-  const gananciaMurosOeste = areaMurosOeste * gananciaSolarPorOrientacionMuros.O * factorSombreado * factorGananciaSolarMuros;
+  const gananciaMurosNorte =
+    areaMurosNorte *
+    gananciaSolarPorOrientacionMuros.N *
+    factorSombreado *
+    factorGananciaSolarMuros;
+  const gananciaMurosSur =
+    areaMurosSur *
+    gananciaSolarPorOrientacionMuros.S *
+    factorSombreado *
+    factorGananciaSolarMuros;
+  const gananciaMurosEste =
+    areaMurosEste *
+    gananciaSolarPorOrientacionMuros.E *
+    factorSombreado *
+    factorGananciaSolarMuros;
+  const gananciaMurosOeste =
+    areaMurosOeste *
+    gananciaSolarPorOrientacionMuros.O *
+    factorSombreado *
+    factorGananciaSolarMuros;
 
-  const gananciaSolarMurosTotal = gananciaMurosEste + gananciaMurosNorte + gananciaMurosOeste + gananciaMurosSur;
+  const gananciaSolarMurosTotal =
+    gananciaMurosEste +
+    gananciaMurosNorte +
+    gananciaMurosOeste +
+    gananciaMurosSur;
 
   //  Ganancia solar por ventanas (depende de orientación)
 
-  const gananciaVentanasNorte = areaVentanasNorte * gananciaSolarPorOrientacionVentanas.N * factorSombreado * factorGananciaSolarVentanas;
-  const gananciaVentanasSur = areaVentanasSur * gananciaSolarPorOrientacionVentanas.S * factorSombreado * factorGananciaSolarVentanas;
-  const gananciaVentanasEste = areaVentanasEste * gananciaSolarPorOrientacionVentanas.E * factorSombreado * factorGananciaSolarVentanas;
-  const gananciaVentanasOeste = areaVentanasOeste * gananciaSolarPorOrientacionVentanas.O * factorSombreado * factorGananciaSolarVentanas;
+  const gananciaVentanasNorte =
+    areaVentanasNorte *
+    gananciaSolarPorOrientacionVentanas.N *
+    factorSombreado *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasSur =
+    areaVentanasSur *
+    gananciaSolarPorOrientacionVentanas.S *
+    factorSombreado *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasEste =
+    areaVentanasEste *
+    gananciaSolarPorOrientacionVentanas.E *
+    factorSombreado *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasOeste =
+    areaVentanasOeste *
+    gananciaSolarPorOrientacionVentanas.O *
+    factorSombreado *
+    factorGananciaSolarVentanas;
 
-  const gananciaSolarVentanasTotal = gananciaVentanasNorte + gananciaVentanasSur + gananciaVentanasEste + gananciaVentanasOeste;
+  const gananciaSolarVentanasTotal =
+    gananciaVentanasNorte +
+    gananciaVentanasSur +
+    gananciaVentanasEste +
+    gananciaVentanasOeste;
 
   //  Total carga solar
   const cargaSolarTotal = gananciaSolarMurosTotal + gananciaSolarVentanasTotal;
 
   //Carga por Personas
-  const actiPersona = actividadesDB[tipoActividad ?? 'seatedVeryLight']
+  const actiPersona = actividadesDB[tipoActividad ?? "seatedVeryLight"];
   const cargaSensiblePersona = numPersonas * actiPersona.sensible;
-  const cargaLatentePersona = numPersonas * actiPersona.latent
+  const cargaLatentePersona = numPersonas * actiPersona.latent;
   const cargaPersonas = cargaSensiblePersona + cargaLatentePersona;
 
-  const cargaParcial = cargaTransmisionMuros + cargaTransmisionVentanas + cargaSolarTotal + cargaPersonas + potenciaLuces + potenciaEquipos;
+  const cargaParcial =
+    cargaTransmisionMuros +
+    cargaTransmisionVentanas +
+    cargaSolarTotal +
+    cargaPersonas +
+    potenciaLuces +
+    potenciaEquipos;
 
   // Infiltracion
   const infiltracionParams = {
@@ -122,7 +211,6 @@ export function calculateCoolingLoad(config: BuildingConfig) {
   const Cp = 1005; // J/kgK
   const cargaInfiltracion = flujoMasico * Cp * Math.abs(deltaT);
 
-   
   const cargaLatenteInfiltracion = calcCargaLatenteInfiltracion({
     tempExterior: tempExterior,
     humedadRelativaExterior: humedadRelativaExterior ?? 65,
@@ -132,13 +220,14 @@ export function calculateCoolingLoad(config: BuildingConfig) {
     flujoAireInfiltrado: flujoAire,
   });
 
-  const cargaTotal = cargaParcial + cargaInfiltracion + cargaLatenteInfiltracion;
+  const cargaTotal =
+    cargaParcial + cargaInfiltracion + cargaLatenteInfiltracion;
 
-  const totalFs = Math.max(0, Math.ceil(cargaTotal * (1 + factorSeguridad)))
+  const totalFs = Math.max(0, Math.ceil(cargaTotal * (1 + factorSeguridad)));
 
-  const Btu = Math.ceil(totalFs * 3.412)
+  const Btu = Math.ceil(totalFs * 3.412);
 
-  const TR = Btu / 12000
+  const TR = Btu / 12000;
 
   return {
     watts: totalFs,
@@ -152,7 +241,7 @@ export function calculateCoolingLoad(config: BuildingConfig) {
       cargaLatenteInfiltracion: Math.ceil(cargaLatenteInfiltracion),
       luces: potenciaLuces,
       equipos: potenciaEquipos,
-      infiltracion: Math.ceil(cargaInfiltracion)
+      infiltracion: Math.ceil(cargaInfiltracion),
     },
     detalles: {
       uValor: parseFloat(UValorMuros.toFixed(3)),
@@ -161,17 +250,48 @@ export function calculateCoolingLoad(config: BuildingConfig) {
       radiacionSolar: radiacionSolar,
       uMuro: parseFloat(UValorMuros.toFixed(3)),
       uVentana: parseFloat(UValorVentanas.toFixed(3)),
-    }
+    },
   };
 }
 
 export function calculateHeatingLoad(config: BuildingConfig) {
+  const {
+    areaMurosEste,
+    areaMurosNorte,
+    areaMurosOeste,
+    areaMurosSur,
+    areaVentanasEste,
+    areaVentanasNorte,
+    areaVentanasOeste,
+    areaVentanasSur,
+    ciudad,
+    numPersonas,
+    potenciaEquipos,
+    potenciaLuces,
+    temperaturaInterior,
+    materialMuro,
+    materialVentana,
+    radiacionSolar,
+    tempDisenoInvierno,
+    tipoActividad,
+    humedadRelativaExterior,
+    humedadRelativaInterior,
+    presionAtmosferica,
+    alturaEdificio,
+    areaPiso,
+    shieldingClass,
+    velocidadViento,
+  } = config;
 
-  const { areaMurosEste, areaMurosNorte, areaMurosOeste, areaMurosSur, areaVentanasEste, areaVentanasNorte, areaVentanasOeste, areaVentanasSur, ciudad, numPersonas, potenciaEquipos, potenciaLuces, temperaturaInterior, materialMuro, materialVentana, radiacionSolar, tempDisenoInvierno, tipoActividad, humedadRelativaExterior, humedadRelativaInterior, presionAtmosferica, alturaEdificio, areaPiso, shieldingClass, velocidadViento } = config
+  const {
+    factorSeguridad,
+    factorSombreadoInvierno,
+    factorUVentana,
+    factorGananciaSolarMuros,
+    factorGananciaSolarVentanas,
+  } = DEFAULT_VALUES;
 
-  const { factorSeguridad, factorSombreadoInvierno, factorUVentana, factorGananciaSolarMuros, factorGananciaSolarVentanas } = DEFAULT_VALUES
-
-  let tempExterior = tempDisenoInvierno
+  let tempExterior = tempDisenoInvierno;
 
   if (tempExterior == null && ciudad) {
     const datosClimaLocal = climaDB[ciudad.toLowerCase()];
@@ -180,13 +300,14 @@ export function calculateHeatingLoad(config: BuildingConfig) {
     }
   }
 
-
   //Validaccion del clima
   if (tempExterior == null) {
-    throw new Error(`No se encuentran los datos climaticos para la ciudad ${ciudad}`);
+    throw new Error(
+      `No se encuentran los datos climaticos para la ciudad ${ciudad}`,
+    );
   }
 
-  const materialMuroData = materialesDB[materialMuro]
+  const materialMuroData = materialesDB[materialMuro];
 
   if (!materialMuroData) {
     throw new Error(`Material "${materialMuro}" no encontrado`);
@@ -194,7 +315,9 @@ export function calculateHeatingLoad(config: BuildingConfig) {
 
   const materialVentanaData = materialesDB[materialVentana];
   if (!materialVentanaData) {
-    throw new Error(`Material para ventanas "${materialVentana}" no encontrado`);
+    throw new Error(
+      `Material para ventanas "${materialVentana}" no encontrado`,
+    );
   }
 
   const UValorMuros = calcularUValor(materialMuroData.resistenciaTermica);
@@ -204,53 +327,104 @@ export function calculateHeatingLoad(config: BuildingConfig) {
   if (materialVentanaData.resistenciaTermica) {
     // Usar la resistencia térmica del material
     UValorVentanas = 1 / (Rsi + materialVentanaData.resistenciaTermica + Rse);
-  } else if (materialVentanaData.conductividad && materialVentanaData.espesor_mm) {
+  } else if (
+    materialVentanaData.conductividad &&
+    materialVentanaData.espesor_mm
+  ) {
     // Calcular R a partir de conductividad y espesor
-    const resistencia = (materialVentanaData.espesor_mm / 1000) / materialVentanaData.conductividad;
+    const resistencia =
+      materialVentanaData.espesor_mm / 1000 / materialVentanaData.conductividad;
     UValorVentanas = 1 / (Rsi + resistencia + Rse);
   } else {
     // Fallback: usar factorUVentana de DEFAULT_VALUES
     UValorVentanas = factorUVentana;
   }
 
-
   //  Áreas totales para transmisión
-  const areaMurosTotal = areaMurosNorte + areaMurosSur + areaMurosEste + areaMurosOeste;
-  const areaVentanasTotal = areaVentanasNorte + areaVentanasSur + areaVentanasEste + areaVentanasOeste;
+  const areaMurosTotal =
+    areaMurosNorte + areaMurosSur + areaMurosEste + areaMurosOeste;
+  const areaVentanasTotal =
+    areaVentanasNorte + areaVentanasSur + areaVentanasEste + areaVentanasOeste;
 
   //  Carga por transmisión (NO depende de orientación)
-  const deltaT = temperaturaInterior - tempExterior
+  const deltaT = temperaturaInterior - tempExterior;
   const cargaTransmisionMuros = areaMurosTotal * UValorMuros * deltaT;
   const cargaTransmisionVentanas = areaVentanasTotal * UValorVentanas * deltaT;
 
   //  Ganancia solar por muros (depende de orientación)
 
-  const gananciaMurosNorte = areaMurosNorte * gananciaSolarPorOrientacionMuros.N * factorSombreadoInvierno * factorGananciaSolarMuros;
-  const gananciaMurosSur = areaMurosSur * gananciaSolarPorOrientacionMuros.S * factorSombreadoInvierno * factorGananciaSolarMuros;
-  const gananciaMurosEste = areaMurosEste * gananciaSolarPorOrientacionMuros.E * factorSombreadoInvierno * factorGananciaSolarMuros;
-  const gananciaMurosOeste = areaMurosOeste * gananciaSolarPorOrientacionMuros.O * factorSombreadoInvierno * factorGananciaSolarMuros;
+  const gananciaMurosNorte =
+    areaMurosNorte *
+    gananciaSolarPorOrientacionMuros.N *
+    factorSombreadoInvierno *
+    factorGananciaSolarMuros;
+  const gananciaMurosSur =
+    areaMurosSur *
+    gananciaSolarPorOrientacionMuros.S *
+    factorSombreadoInvierno *
+    factorGananciaSolarMuros;
+  const gananciaMurosEste =
+    areaMurosEste *
+    gananciaSolarPorOrientacionMuros.E *
+    factorSombreadoInvierno *
+    factorGananciaSolarMuros;
+  const gananciaMurosOeste =
+    areaMurosOeste *
+    gananciaSolarPorOrientacionMuros.O *
+    factorSombreadoInvierno *
+    factorGananciaSolarMuros;
 
-  const gananciaSolarMurosTotal = gananciaMurosEste + gananciaMurosNorte + gananciaMurosOeste + gananciaMurosSur;
+  const gananciaSolarMurosTotal =
+    gananciaMurosEste +
+    gananciaMurosNorte +
+    gananciaMurosOeste +
+    gananciaMurosSur;
 
   //  Ganancia solar por ventanas (depende de orientación)
 
-  const gananciaVentanasNorte = areaVentanasNorte * gananciaSolarPorOrientacionVentanas.N * factorSombreadoInvierno * factorGananciaSolarVentanas;
-  const gananciaVentanasSur = areaVentanasSur * gananciaSolarPorOrientacionVentanas.S * factorSombreadoInvierno * factorGananciaSolarVentanas;
-  const gananciaVentanasEste = areaVentanasEste * gananciaSolarPorOrientacionVentanas.E * factorSombreadoInvierno * factorGananciaSolarVentanas;
-  const gananciaVentanasOeste = areaVentanasOeste * gananciaSolarPorOrientacionVentanas.O * factorSombreadoInvierno * factorGananciaSolarVentanas;
+  const gananciaVentanasNorte =
+    areaVentanasNorte *
+    gananciaSolarPorOrientacionVentanas.N *
+    factorSombreadoInvierno *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasSur =
+    areaVentanasSur *
+    gananciaSolarPorOrientacionVentanas.S *
+    factorSombreadoInvierno *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasEste =
+    areaVentanasEste *
+    gananciaSolarPorOrientacionVentanas.E *
+    factorSombreadoInvierno *
+    factorGananciaSolarVentanas;
+  const gananciaVentanasOeste =
+    areaVentanasOeste *
+    gananciaSolarPorOrientacionVentanas.O *
+    factorSombreadoInvierno *
+    factorGananciaSolarVentanas;
 
-  const gananciaSolarVentanasTotal = gananciaVentanasNorte + gananciaVentanasSur + gananciaVentanasEste + gananciaVentanasOeste;
+  const gananciaSolarVentanasTotal =
+    gananciaVentanasNorte +
+    gananciaVentanasSur +
+    gananciaVentanasEste +
+    gananciaVentanasOeste;
 
   //  Total carga solar
   const cargaSolarTotal = gananciaSolarMurosTotal + gananciaSolarVentanasTotal;
 
   //Carga por personas
-  const actPersona = actividadesDB[tipoActividad ?? 'seatedVeryLight'];
+  const actPersona = actividadesDB[tipoActividad ?? "seatedVeryLight"];
   const cargaSensiblePersona = numPersonas * actPersona.sensible;
   const cargaLatentePersona = numPersonas * actPersona.latent;
   const cargaPersonas = cargaSensiblePersona + cargaLatentePersona;
 
-  const cargaParcial = cargaTransmisionMuros + cargaTransmisionVentanas - cargaSolarTotal - cargaPersonas - potenciaLuces - potenciaEquipos;
+  const cargaParcial =
+    cargaTransmisionMuros +
+    cargaTransmisionVentanas -
+    cargaSolarTotal -
+    cargaPersonas -
+    potenciaLuces -
+    potenciaEquipos;
 
   //Infiltracion
   const infiltracionParams = {
@@ -261,7 +435,7 @@ export function calculateHeatingLoad(config: BuildingConfig) {
     shieldingClass: (shieldingClass as ShieldingClass) ?? 3,
   };
 
-  const { flujoAire } = calcularInfiltracion(infiltracionParams)
+  const { flujoAire } = calcularInfiltracion(infiltracionParams);
 
   // Carga sensible por infiltración (invierno) calculada por flujo másico
   const tempKelvinH = temperaturaInterior + 273.15;
@@ -279,12 +453,12 @@ export function calculateHeatingLoad(config: BuildingConfig) {
     flujoAireInfiltrado: flujoAire,
   });
 
-  const cargaTotal = cargaParcial + cargaInfiltracion + cargaLatenteInfiltracion;
+  const cargaTotal =
+    cargaParcial + cargaInfiltracion + cargaLatenteInfiltracion;
 
-  const totalFs = Math.max(0, Math.ceil(cargaTotal * (1 + factorSeguridad)))
-  const Btu = Math.ceil(totalFs * 3.412)
-  const TR = Btu / 12000
-
+  const totalFs = Math.max(0, Math.ceil(cargaTotal * (1 + factorSeguridad)));
+  const Btu = Math.ceil(totalFs * 3.412);
+  const TR = Btu / 12000;
 
   return {
     watts: totalFs,
@@ -298,7 +472,7 @@ export function calculateHeatingLoad(config: BuildingConfig) {
       cargaLatenteInfiltracion: Math.ceil(cargaLatenteInfiltracion),
       luces: -potenciaLuces,
       equipos: -potenciaEquipos,
-      infiltracion: Math.ceil(cargaInfiltracion)
+      infiltracion: Math.ceil(cargaInfiltracion),
     },
     detalles: {
       uValor: parseFloat(UValorMuros.toFixed(3)),
@@ -307,20 +481,17 @@ export function calculateHeatingLoad(config: BuildingConfig) {
       radiacionSolar: radiacionSolar,
       uMuro: parseFloat(UValorMuros.toFixed(3)),
       uVentana: parseFloat(UValorVentanas.toFixed(3)),
-    }
+    },
   };
 }
 
-
 //unificar las funciones
 export function calculateLoads(valores: BuildingConfig) {
-
   const cooling = calculateCoolingLoad(valores);
-  const heating = calculateHeatingLoad(valores)
+  const heating = calculateHeatingLoad(valores);
 
   return {
     cooling: { ...cooling },
-    heating: { ...heating }
-  }
-
+    heating: { ...heating },
+  };
 }

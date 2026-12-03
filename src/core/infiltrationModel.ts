@@ -1,4 +1,3 @@
-
 export type ShieldingClass = 1 | 2 | 3 | 4 | 5;
 
 interface InfiltrationParams {
@@ -9,15 +8,15 @@ interface InfiltrationParams {
   areaPiso: number;
   shieldingClass: ShieldingClass;
 
-  ela?: number;                   // m² (área efectiva de fugas)
+  ela?: number; // m² (área efectiva de fugas)
 }
 
 const WIND_FACTORS: Record<ShieldingClass, number> = {
-  1: 0.40,   // Sin obstrucciones: mayor exposición al viento
-  2: 0.35,   // Ligeramente protegido
-  3: 0.30,   // Protección normal
-  4: 0.25,   // Bien protegido
-  5: 0.20,   // Muy protegido: menor exposición al viento
+  1: 0.4, // Sin obstrucciones: mayor exposición al viento
+  2: 0.35, // Ligeramente protegido
+  3: 0.3, // Protección normal
+  4: 0.25, // Bien protegido
+  5: 0.2, // Muy protegido: menor exposición al viento
 };
 
 function calcularFactorChimenea(altura: number): number {
@@ -30,7 +29,7 @@ function calcularTasaInfiltracion(
   velocidadViento: number,
   alturaEdificio: number,
   deltaT: number,
-  shieldingClass: ShieldingClass
+  shieldingClass: ShieldingClass,
 ): number {
   const fs = calcularFactorChimenea(alturaEdificio);
   const fw = WIND_FACTORS[shieldingClass];
@@ -43,21 +42,19 @@ function calcularTasaInfiltracion(
   return s;
 }
 
-
 function estimarELA(areaPiso: number) {
   // Aproximación base; el abrigo contra viento no determina la hermeticidad.
   return areaPiso * 0.0008;
 }
 
 function calcFlujoInfiltracion(ela: number, tasaInfiltracion: number): number {
-
-  return ela * tasaInfiltracion * 3600
+  return ela * tasaInfiltracion * 3600;
 }
 
 export function calcularInfiltracion(params: InfiltrationParams): {
-  flujoAire: number;      // m³/h
+  flujoAire: number; // m³/h
   tasaInfiltracion: number; // m/s
-  ela: number;            // m²
+  ela: number; // m²
 } {
   const {
     velocidadViento,
@@ -65,7 +62,7 @@ export function calcularInfiltracion(params: InfiltrationParams): {
     alturaEdificio,
     areaPiso,
     shieldingClass,
-    ela: elaProvided
+    ela: elaProvided,
   } = params;
 
   // Calcular ELA (usar la proporcionada o estimar)
@@ -76,7 +73,7 @@ export function calcularInfiltracion(params: InfiltrationParams): {
     velocidadViento,
     alturaEdificio,
     deltaT,
-    shieldingClass
+    shieldingClass,
   );
 
   // Calcular flujo de aire
@@ -85,17 +82,19 @@ export function calcularInfiltracion(params: InfiltrationParams): {
   return {
     flujoAire,
     tasaInfiltracion,
-    ela
+    ela,
   };
 }
 
-export function getShieldingClassDescription(shieldingClass: ShieldingClass): string {
+export function getShieldingClassDescription(
+  shieldingClass: ShieldingClass,
+): string {
   const descriptions = {
-    1: 'Sin obstrucciones (costa, campo abierto)',
-    2: 'Ligeramente protegido (pocas obstrucciones)',
-    3: 'Protección normal (entorno suburbano)',
-    4: 'Bien protegido (entorno urbano)',
-    5: 'Muy protegido (edificios y obstáculos cercanos)',
+    1: "Sin obstrucciones (costa, campo abierto)",
+    2: "Ligeramente protegido (pocas obstrucciones)",
+    3: "Protección normal (entorno suburbano)",
+    4: "Bien protegido (entorno urbano)",
+    5: "Muy protegido (edificios y obstáculos cercanos)",
   };
   return descriptions[shieldingClass];
 }

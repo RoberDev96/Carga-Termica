@@ -12,5 +12,5 @@ export const DEFAULT_VALUES = {
   factorGananciaSolarMuros: 0.7,
   factorGananciaSolarVentanas: 0.8,
   tempInteriorInvierno: 21,
-  factorUVentana: 2.8
-}
+  factorUVentana: 2.8,
+};
